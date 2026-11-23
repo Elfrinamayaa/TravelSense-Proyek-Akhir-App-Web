@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TravelSense | Jelajahi Yogyakarta</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+
+            <a href="/" class="brand">
+                <span class="brand-icon">✦</span>
+                <span>TravelSense</span>
+            </a>
+
+            <div class="nav-menu">
+                <a href="/" class="active">Home</a>
+                <a href="/explore">Explore</a>
+                <a href="#">Analytics</a>
+                <a href="#">Travel Assistant</a>
+            </div>
+
+            <a href="/explore" class="primary-btn">
+                Mulai Jelajah
+            </a>
+
+        </div>
+    </nav>
+
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero">
+        <div class="container hero-container">
+
+            <!-- Hero Text -->
+            <div class="hero-content">
+
+                <span class="hero-badge">
+                    ✦ Discover Your Next Adventure
+                </span>
+
+                <h1>
+                    Temukan Keindahan
+                    <span>Yogyakarta</span>
+                </h1>
+
+                <p>
+                    Jelajahi destinasi terbaik di Yogyakarta, temukan pengalaman
+                    wisata yang sesuai dengan preferensimu, dan rencanakan perjalanan
+                    yang tak terlupakan.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="/explore" class="primary-btn">
+                        Jelajahi Destinasi →
+                    </a>
+
+                    <a href="#features" class="secondary-btn">
+                        Pelajari TravelSense
+                    </a>
+
+                </div>
+
+                <!-- Statistics -->
+                <div class="hero-stats">
+
+                    <div class="stat-item">
+                        <h3>236+</h3>
+                        <p>Destinasi Wisata</p>
+                    </div>
+
+                    <div class="stat-item">
+                        <h3>5</h3>
+                        <p>Kabupaten &amp; Kota</p>
+                    </div>
+
+                    <div class="stat-item">
+                        <h3>AI</h3>
+                        <p>Travel Assistant</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Hero Image -->
+            <div class="hero-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85"
+                    alt="Keindahan destinasi wisata Indonesia"
+                >
+
+                <div class="floating-card">
+
+                    <span class="floating-icon">🌿</span>
+
+                    <div>
+                        <strong>Explore Yogyakarta</strong>
+                        <p>Discover hidden destinations</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= FEATURES SECTION ================= -->
+    <section class="features-section" id="features">
+
+        <div class="container">
+
+            <!-- Section Heading -->
+            <div class="section-heading">
+
+                <span class="section-label">
+                    YOUR TRAVEL COMPANION
+                </span>
+
+                <h2>
+                    Semua yang kamu butuhkan<br>
+                    untuk perjalanan yang lebih baik
+                </h2>
+
+                <p>
+                    TravelSense menggabungkan eksplorasi wisata dan analisis data
+                    untuk membantu wisatawan menemukan pengalaman terbaik.
+                </p>
+
+            </div>
+
+
+            <!-- Feature Cards -->
+            <div class="features-grid">
+
+
+                <!-- Feature 1 -->
+                <div class="feature-card">
+
+                    <div class="feature-icon green">
+                        🌿
+                    </div>
+
+                    <h3>Tourism Explorer</h3>
+
+                    <p>
+                        Temukan berbagai destinasi wisata di Yogyakarta.
+                        Cari tempat berdasarkan nama dan wilayah,
+                        lalu temukan destinasi yang menarik untuk dikunjungi.
+                    </p>
+
+                    <a href="/explore" class="feature-link">
+                        Jelajahi destinasi →
+                    </a>
+
+                </div>
+
+
+                <!-- Feature 2 -->
+                <div class="feature-card">
+
+                    <div class="feature-icon orange">
+                        🤖
+                    </div>
+
+                    <h3>Travel Assistant</h3>
+
+                    <p>
+                        Dapatkan rekomendasi wisata melalui chatbot
+                        yang membantu menentukan destinasi berdasarkan
+                        kebutuhan dan preferensi perjalananmu.
+                    </p>
+
+                    <a href="#" class="feature-link">
+                        Explore assistant →
+                    </a>
+
+                </div>
+
+
+                <!-- Feature 3 -->
+                <div class="feature-card">
+
+                    <div class="feature-icon blue">
+                        📊
+                    </div>
+
+                    <h3>Tourism Analytics</h3>
+
+                    <p>
+                        Lihat insight pariwisata berdasarkan data ulasan,
+                        analisis sentimen pengunjung, dan pengelompokan
+                        karakteristik destinasi wisata.
+                    </p>
+
+                    <a href="#" class="feature-link">
+                        Lihat analytics →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= EXPLORE BANNER ================= -->
+    <section class="explore-banner">
+
+        <div class="container">
+
+            <div class="banner-content">
+
+                <span>
+                    YOUR NEXT JOURNEY STARTS HERE
+                </span>
+
+                <h2>
+                    Petualangan baru<br>
+                    menantimu di Yogyakarta.
+                </h2>
+
+                <p>
+                    Dari keindahan alam hingga wisata budaya,
+                    temukan tempat yang akan menjadi bagian
+                    dari cerita perjalananmu.
+                </p>
+
+                <a href="/explore" class="primary-btn">
+                    Explore Destinations →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+
+        <div class="container footer-container">
+
+            <!-- Footer Brand -->
+            <div class="footer-brand">
+
+                <a href="/" class="brand">
+                    <span class="brand-icon">✦</span>
+                    <span>TravelSense</span>
+                </a>
+
+                <p>
+                    Smart Tourism Recommendation &amp; Analytics System
+                    for exploring Yogyakarta.
+                </p>
+
+            </div>
+
+
+            <!-- Footer Navigation -->
+            <div class="footer-links">
+
+                <a href="/">Home</a>
+                <a href="/explore">Explore</a>
+                <a href="#">Analytics</a>
+                <a href="#">Travel Assistant</a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Copyright -->
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 TravelSense · Explore more, travel smarter.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

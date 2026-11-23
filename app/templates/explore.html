@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore | TravelSense</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/explore.css') }}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+
+    <a href="/" class="brand">
+        <span class="brand-icon">✦</span>
+        TravelSense
+    </a>
+
+    <div class="nav-menu">
+        <a href="/">Home</a>
+        <a href="/explore" class="active">Explore</a>
+        <a href="#">Analytics</a>
+        <a href="#">Travel Assistant</a>
+    </div>
+
+    <a href="/explore" class="nav-cta">
+        Discover Yogyakarta ↗
+    </a>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+
+    <div class="hero-text">
+
+        <span class="eyebrow">
+            YOUR NEXT JOURNEY STARTS HERE
+        </span>
+
+        <h1>
+            Explore more.<br>
+            <span>Feel everything.</span>
+        </h1>
+
+        <p>
+            Temukan hidden gems, tempat indah, dan pengalaman baru
+            di setiap sudut Yogyakarta.
+        </p>
+
+        <div class="hero-stats">
+
+            <div>
+                <strong>{{ total_destinasi }}</strong>
+                <span>Destinasi</span>
+            </div>
+
+            <div class="stats-divider"></div>
+
+            <div>
+                <strong>5</strong>
+                <span>Wilayah</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="hero-image-main">
+            <img
+                src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1000&q=85"
+                alt="Pemandangan perjalanan di Yogyakarta"
+            >
+        </div>
+
+        <div class="floating-label">
+
+            <span class="floating-icon">✦</span>
+
+            <div>
+                <strong>Made for explorers</strong>
+                <small>Discover your next favorite place</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= EXPLORE CONTENT ================= -->
+<section class="explore-container">
+
+
+    <!-- SEARCH -->
+    <div class="search-wrapper">
+
+        <div class="search-input-wrapper">
+
+            <span class="search-icon">⌕</span>
+
+            <input
+                type="text"
+                id="searchDestination"
+                placeholder="Cari nama destinasi wisata..."
+                autocomplete="off"
+            >
+
+            <button
+                id="clearSearch"
+                type="button"
+                aria-label="Hapus pencarian"
+                style="display: none;"
+            >
+                ✕
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- FILTER WILAYAH -->
+    <div class="filter-wrapper">
+
+        <div class="filter-heading">
+
+            <span>Explore by location</span>
+
+            <span class="filter-hint">
+                Pilih wilayah favoritmu
+            </span>
+
+        </div>
+
+
+        <div class="filter-list" id="filterList">
+
+            <button
+                type="button"
+                class="filter-btn active"
+                data-region="all"
+            >
+                Semua Destinasi
+            </button>
+
+            {% for area in wilayah %}
+
+            <button
+                type="button"
+                class="filter-btn"
+                data-region="{{ area | lower | trim }}"
+            >
+                {{ area }}
+            </button>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- SECTION TITLE -->
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">
+                DESTINATION COLLECTION
+            </span>
+
+            <h2>Find your next escape.</h2>
+        </div>
+
+        <div class="result-count" id="resultCount">
+            {{ total_destinasi }} destinasi
+        </div>
+
+    </div>
+
+
+    <!-- DESTINATION GRID -->
+    <div class="destination-grid" id="destinationGrid">
+
+        {% for item in destinasi %}
+
+        <article
+            class="destination-card"
+            data-name="{{ item.nama_destinasi | lower | trim }}"
+            data-region="{{ item.kabupaten_kota | lower | trim }}"
+        >
+
+            <!-- IMAGE -->
+            <div class="card-image">
+
+                {% if item.gambar %}
+
+                <img
+                    src="{{ item.gambar }}"
+                    alt="{{ item.nama_destinasi }}"
+                    loading="lazy"
+                    onerror="this.style.display='none'; this.parentElement.classList.add('image-fallback');"
+                >
+
+                {% else %}
+
+                <div class="image-fallback">
+                    <span>✦</span>
+                </div>
+
+                {% endif %}
+
+
+                <!-- CARD NUMBER -->
+                <span class="card-number">
+                    {{ "%03d"|format(loop.index) }}
+                </span>
+
+
+                <!-- MAP BADGE -->
+                <a
+                    class="location-badge"
+                    href="https://www.google.com/maps?q={{ item.latitude }},{{ item.longitude }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    ↗ Maps
+                </a>
+
+            </div>
+
+
+            <!-- CARD CONTENT -->
+            <div class="card-content">
+
+                <span class="card-region">
+                    📍 {{ item.kabupaten_kota }}
+                </span>
+
+                <h3>{{ item.nama_destinasi }}</h3>
+
+                <div class="card-footer">
+
+                    <span class="coordinates">
+                        {{ item.latitude }}, {{ item.longitude }}
+                    </span>
+
+                    <a
+                        href="https://www.google.com/maps?q={{ item.latitude }},{{ item.longitude }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="map-link"
+                    >
+                        View location →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- EMPTY STATE -->
+    <div
+        class="empty-state"
+        id="emptyState"
+        style="display: none;"
+    >
+
+        <div class="empty-icon">⌕</div>
+
+        <h3>Oops, tempatnya belum ditemukan.</h3>
+
+        <p>
+            Coba kata kunci lain atau pilih wilayah berbeda.
+        </p>
+
+        <button type="button" id="resetFilter">
+            Reset pencarian
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+
+    <div class="footer-brand">
+
+        <span>✦ TravelSense</span>
+
+        <p>
+            Discover Yogyakarta in your own way.
+        </p>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <span>© 2026 TravelSense</span>
+
+        <span>Made for curious travelers.</span>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+<script src="{{ url_for('static', filename='js/explore.js') }}"></script>
+
+</body>
+</html>

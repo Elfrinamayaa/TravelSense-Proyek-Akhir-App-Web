@@ -1,0 +1,151 @@
+destination_name,review_rating,review_text_for_analysis,sentiment_label_initial,label_manual,catatan_validasi,label_sesuai
+Pantai Pelangi,1.0,"Maaf, ini murni pengalaman pribadi. Pantainya kotor, banyak sampah plastik terbawa ombak. Warung di dalam banyak yang tutup dan tidak ada yang bisa dibeli. Perlu evaluasi serius dari pengelola.",Negatif,Negatif,,True
+Taman Pintar Yogyakarta,5.0,LUAR BIASA,Positif,Positif,,True
+Puncak Widosari,3.0,"Biasa saja, cocok untuk mampir sebentar. Harga tiketnya wajar, kebersihan juga standar.",Netral,Netral,,True
+Kampung Wisata Rejowinangun,1.0,Antrean masuk lama tapi petugas yang melayani sedikit. Mungkin tidak akan kembali.,Negatif,Negatif,,True
+"Museum Air ""Water For Life"" Jogja Bay Waterpark",1.0,"Kecewa. Informasi jam buka di Google Maps tidak sesuai kenyataan. Warung di dalam banyak yang tutup dan tidak ada yang bisa dibeli. Banyak sampah berserakan, kesannya tidak dikelola dengan baik. Tidak merekomendasikan.",Negatif,Negatif,,True
+Memorial Jenderal Besar HM Soeharto,5.0,Tempat lahirnya presiden soeharto,Positif,Netral,,False
+Omah Salak,1.0,"Maaf, ini murni pengalaman pribadi. Pungutan di dalam lokasi banyak, jadi terasa mahal. Banyak sampah berserakan, kesannya tidak dikelola dengan baik. Tempat parkirnya sempit dan ada tarif tambahan yang tidak jelas. Mungkin tidak akan kembali.",Negatif,Negatif,,True
+Waduk Sermo,3.0,Tidak memiliki daya tarik wisata sama sekali<br>Seperti diabaikan,Netral,Negatif,,False
+Bukit Klangon,2.0,Pas datang suasananya sepi dan banyak area yang kelihatan terbengkalai. Spot fotonya rusak dan tidak diperbaiki.,Negatif,Negatif,,True
+Dolan Deso Boro,1.0,Agak menyesal datang ke sini. Toilet kotor dan airnya sering mati. Retribusi sudah dipungut tapi tidak ada perawatan yang kelihatan. Petugasnya kurang ramah dan terkesan cuek sama pengunjung.,Negatif,Negatif,,True
+Gua Maria Semanggi,3.0,"Biasa aja sih. Pemandangannya lumayan, jalannya yang kurang nyaman. Ada plus minusnya, kalau lewat boleh mampir. Mungkin lain waktu coba lagi.",Netral,Netral,,True
+Pantai Barchan,5.0,"Selalu kesini blusukan dari dulu, sejak sebelum jadi ada nama pantai barchan..",Positif,Positif,,True
+Suraloka Interactive Zoo,5.0,"Rekom untuk kebun binatang mini, gak terlalu jauh jaraknya antar hewan. Bagus untuk edukasi anak2",Positif,Positif,,True
+Cave Tubing Kalisuci,5.0,"Pengalaman seru dan menyenangkan, especially dari mas Fajar dan tim sangat baik",Positif,Positif,,True
+BKM Waterboom,5.0,"Tempat bersih,bagus,nyaman<br>Ada banyak tempat duduk untuk pengunjung,<br>Kamar mandi juga banyak dan bersih.<br>Ada kantin untuk jajan. Tempatnya bagus, toiletnya bersih, kolam renang anak dan dewasa terpisah. Harga tiket terjangkau. Bagus untuk tempat liburan anak ...",Positif,Positif,,True
+Pantai Congot,1.0,huhu bener bener sepi bgtt kotor jugaaa,Negatif,Negatif,,True
+Water Byur,3.0,"Water Byur: Bagus untuk foto-foto, tapi tidak ada banyak aktivitas.",Netral,Netral,,True
+Hutan Mangrove Pantai Pasir Kadilangu,1.0,Ekspetasiku terlalu tinggi 😩,Negatif,Negatif,,True
+Taman Rekreasi Kaliurang,1.0,"Kecewa. Warung di dalam banyak yang tutup dan tidak ada yang bisa dibeli. Rasanya zonk, ekspektasi tinggi tapi kenyataannya jauh dari foto di internet. Pungutan di dalam lokasi banyak, jadi terasa mahal. Belum tentu mau balik lagi.",Negatif,Negatif,,True
+Dipowisata Urban Tourism,3.0,"Fasilitas cukup, tapi masih bisa dibenahi. Sudah lumayan tertata, hanya saja agak ramai. Sebaiknya datang di hari biasa.",Netral,Netral,,True
+Omah Kecebong,5.0,Bisa berfoto memakai pakaian tradisional,Positif,Netral,,False
+Museum Tani Jawa Indonesia,3.0,"Museum Tani Jawa Indonesia: Pemandunya cukup membantu, tetapi ruangannya terlalu ramai.",Netral,Positif,,False
+Wisata Kolam Ratu Bilqis,5.0,Bagus banget rasanya pengen disitu setiap hari,Positif,Netral,,False
+Water Byur,3.0,"Overall lumayan. Sesuai harga tiket sih, tidak lebih. Harga tiketnya wajar, kebersihan juga standar.",Netral,Negatif,,False
+Candi Kalasan,3.0,"Candi Kalasan: Secara keseluruhan oke. Pemandangannya lumayan, jalannya yang kurang nyaman.",Netral,Positif,,False
+Goa Cerme,3.0,"Sudah lumayan tertata, hanya saja agak ramai. Sebaiknya bawa bekal sendiri karena warung terbatas. Layak dicoba sekali.",Netral,Positif,,False
+Bukit Panguk Kediwung,3.0,"Bukit Panguk Kediwung: Tempatnya lumayan, tapi tidak ada yang terlalu istimewa. Bagus untuk foto-foto, tapi tidak ada banyak aktivitas.",Netral,Netral,,True
+Bunker Kaliadem Merapi,3.0,"Secara keseluruhan oke. Bagus untuk foto-foto, tapi tidak ada banyak aktivitas. Biasa saja, cocok untuk mampir sebentar. Layak dicoba sekali.",Netral,Positif,,False
+Kebun Plasma Nutfah Pisang ,5.0,"Menyediakan bibit pisang berbagai jenis hasil kultur jaringan dan pisah bonggol, ada jg bibit buah²an dikelola oleh dinas pertanian kota",Positif,Positif,,True
+Taman Pelangi Jogja,5.0,"konsep taman terbuka dengan berbagai bentuk lampion, ramah anak dan lansia. tidak terlalu ramai karena memang tidak terlalu kekinian. buat turis juga kurang menarik, tapi masih oke lah kalau mau beraktifitas dengan anak dan lansia",Positif,Positif,,True
+LAV Gallery,5.0,mantabhhh,Positif,Positif,,True
+Dam Beton,4.0,"Tempat waduk kecil didesa, bisa buat mancing bersama.. diatasnya ada rumah bupati gunung kidul",Positif,Negatif,,False
+Tahura Bunder,1.0,Jujur kurang nyaman. Petugasnya kurang ramah dan terkesan cuek sama pengunjung. Banyak sampah pengunjung di sepanjang jalur. Akses jalan menuju lokasi rusak dan berlubang. Semoga pengelola mau berbenah.,Negatif,Positif,,False
+Sendang Sombomerti,5.0,"Suasana asri, alternatif pilihan untuk akhir pekan yang sejuk dan ekonomis.",Positif,Positif,,True
+Jogja Gallery,5.0,Satu kata. INDAH 🔥,Positif,Positif,,True
+Air Terjun Sri Gethuk,3.0,"Cukup. Airnya ada tapi tidak sederas yang diharapkan, mungkin tergantung musim. Semoga ke depannya makin baik.",Netral,Negatif,,False
+Waterboom Watupayung,1.0,"Sayang sekali. Rasanya zonk, ekspektasi tinggi tapi kenyataannya jauh dari foto di internet. Mohon segera diperbaiki.",Negatif,Positif,,False
+Candi Kalasan,5.0,"candi kalasan adalah candi bercorak budha dengan lokasi strategis, terletak di pinggir jalan jogja-prambanan. candi ini dibangun pada abad ke-8 masehi dan sepertinya belum betul2 dipugar sampai tuntas, terbukti dari reliefnya yang belum lengkap dan tangga masuk yang masih terbongkar. saat datang ke sini sepertinya sedang dalam proses pembersihan dan pemugaran lanjutan. untuk parkir di lokasi candi sangat luas. tiket masuk Rp10.000 per orang dewasa dan tersedia juga paket masuk bundling 3 candi.",Positif,Positif,,True
+Pantai Baru,5.0,"view bagus, masakan enak,murah,fresh",Positif,Positif,,True
+Sendang Sombomerti,4.0,Tempatnya sejuk karena berada dibawah pohon2 .Harga tiket yg murah meriah.<br>Fasilitas komplit .Klau ga kepingin terlalu rame jangan datang dihari Sabtu.,Positif,Positif,,True
+History of Java Museum,3.0,"History of Java Museum: Sesuai harga tiket sih, tidak lebih. Tiketnya murah, tapi tidak butuh waktu lama untuk berkeliling.",Netral,Netral,,True
+Pantai Ngrenehan,1.0,"Pantai Ngrenehan: Pantainya kotor, banyak sampah plastik terbawa ombak.",Negatif,Negatif,,True
+Museum Pusat TNI AD Dharma Wiratama,2.0,It's a museum without anything particularly special. It seems like it needs more maintenance.,Negatif,Negatif,,True
+Batu Kapal Park,5.0,Bagussspot foto yg indsh,Positif,Positif,,True
+Bukit Panguk Kediwung,5.0,Tiket 10k<br>Parkir 3k,Positif,Positif,,True
+Museum Gunungapi Merapi,1.0,Agak menyesal datang ke sini. Pas datang suasananya sepi dan banyak area yang kelihatan terbengkalai. Retribusi sudah dipungut tapi tidak ada perawatan yang kelihatan. Perlu evaluasi serius dari pengelola.,Negatif,Negatif,,True
+Kebun Buah Mangunan,3.0,Semoga banyak wisatawan yang ingin berkunjung,Netral,Netral,,True
+Curug Banyunibo,3.0,"Jalan menuju curugnya cukup ekstrem, dan ternyata sekarang sudah tidak terawat, semoga kedepannya bisa lebih terawat dan bisa jadi sarana wisata alam",Netral,Positif,,False
+Telaga Kemuning,2.0,Sayang sekali. Warung di dalam banyak yang tutup dan tidak ada yang bisa dibeli. Semoga pengelola mau berbenah.,Negatif,Negatif,,True
+Museum Pangeran Diponegoro,3.0,"Biasa aja sih. Harga tiketnya wajar, kebersihan juga standar. Cukup menarik untuk dikunjungi sekali. Semoga ke depannya makin baik.",Netral,Netral,,True
+Bumi Watu Obong,2.0,Bumi Watu Obong: Kurang puas. Tidak ada tempat sampah dan tempat duduk yang memadai. Pas datang suasananya sepi dan banyak area yang kelihatan terbengkalai. Mohon segera diperbaiki.,Negatif,Negatif,,True
+Sendang Sombomerti,3.0,"Overall lumayan. Bagus untuk foto-foto, tapi tidak ada banyak aktivitas. Pemandangannya lumayan, jalannya yang kurang nyaman. Sebaiknya datang di hari biasa.",Netral,Negatif,,False
+Tirta Taman Sari,2.0,"Maaf ya, engga ada maksud menjelekkan, tapi ini murni keluhan aku. Air kolam nya ijo banget, dan kaporitnya kenceng parah. Pas air ngga sengaja masuk ke hidung, sakit nya luar biasa. Dan yg paling parah, after berenang selama 2 jam, bibir ku jadi kering, keunguan, dan sampai sekarang (D+3) masih gatal. Mungkin untuk manajemen kolam renang Tirto, bisa diperbaiki terutama untuk air nya. Sering dikuras dan dikasih air mengalir. Makasih",Negatif,Negatif,,True
+Wisata Lava Merapi dan Batu Alien,5.0,"Salah satu tempat yg bisa dikunjungi buat liat jejak erupsi Merapi, pemandangannya juga cakepp",Positif,Positif,,True
+Goa Selarong,3.0,"Parkirnya luas, tapi toiletnya kurang bersih.",Netral,Positif,,False
+Batu Kapal Park,1.0,Petugasnya kurang ramah dan terkesan cuek sama pengunjung. Pas datang suasananya sepi dan banyak area yang kelihatan terbengkalai. Perlu evaluasi serius dari pengelola.,Negatif,Negatif,,True
+Wanadelima Orchard,4.0,"Kayaknya menarik,<br>Tapi gimana ya min untuk cek buahnya yg tersedia apa aja ?",Positif,Positif,,True
+Pantai Widuri,5.0,"Tempatnya sepi rekom untuk yg gak suka rame2. Tepatnya di pantai pandan payung,, rindang bnyak pohonnya,, agak kotor dikit",Positif,Positif,,True
+Wisata Alam Kembangsoka,5.0,"Tempat berenang dari sumber air alami dengan warna air yang kehijauan. Tempatnya cukup terawat, jalan masuk turun ke lembah.<br>Terdapat pemandangan ait terjun yang indah.",Positif,Positif,,True
+Jurang Tembelan Kanigoro,2.0,Spot fotonya rusak dan tidak diperbaiki. Warung di dalam banyak yang tutup dan tidak ada yang bisa dibeli. Tidak merekomendasikan.,Negatif,Negatif,,True
+Pantai Samas,3.0,"Sudah lumayan tertata, hanya saja agak ramai.",Netral,Positif,,False
+Museum Dr. Yap Prawirohusodo,4.0,"Pertama kali ke museum Dr.Yap,museum tentang alat kesehatan mata..museumnya keren,lengkap dengan alat² medis rumah sakit mata jaman dulu. Salut banget sama dedikasinya Dr.Yap untuk masyarakat. Terdapat juga banyak lukisan,foto² dari keluarga Dr.Yap,koleksi benda pribadi milik Dr.Yap. Ruangannya cukup luas,bersih dan penataannya rapi. Area di sekitar museum sangat asri,banyak tanaman pepohonan. Akses menuju lokasi sangat mudah.",Positif,Positif,,True
+Kraton Yogyakarta,5.0,Harga tiket masuk termasuk murah meriah cuma 15k lokal daripada keraton solo 45k.,Positif,Positif,,True
+Kebun Plasma Nutfah Pisang ,5.0,"Banyak pilihan tanaman, harga relatif murah.",Positif,Negatif,,False
+Museum Pagelaran,2.0,Jujur kurang nyaman. Pas datang suasananya sepi dan banyak area yang kelihatan terbengkalai.,Negatif,Positif,,False
+Pantai Cangkring,5.0,Joos Lur Pantainya Bersih,Positif,Negatif,,False
+Grand Puri Water Park,1.0,"Kolam terlalu ramai sampai susah bergerak. Banyak sampah berserakan, kesannya tidak dikelola dengan baik. Lantai licin dan tidak ada petugas penyelamat yang terlihat. Tidak merekomendasikan.",Negatif,Netral,,False
+Balong Park,3.0,"Biasa aja sih. Lokasinya agak susah dicari tapi sampai sana cukup oke. Tempatnya lumayan, tapi tidak ada yang terlalu istimewa. Sebaiknya datang di hari biasa.",Netral,Positif,,False
+Taman Bunga Amarilis,5.0,Taman bunga yg indah namun mekarnya hanya dibulan bulan tertentu. Dan itu pun hanya berlangsung sebentar. Tp jika anda beruntung melihat bunga bunga nya sedang bermekaran anda sangat beruntung. Parkirlah kendaraan anda ditempat yang aman karena tempatnya dipinggir jalan raya.,Positif,Negatif,,False
+Teras Kaca,2.0,"Maaf, ini murni pengalaman pribadi. Tidak ada tempat sampah dan tempat duduk yang memadai. Banyak sampah berserakan, kesannya tidak dikelola dengan baik. Mungkin tidak akan kembali.",Negatif,Netral,,False
+Puncak Kleco,3.0,"Puncak Kleco: Pemandangannya lumayan, jalannya yang kurang nyaman. Semoga ke depannya makin baik.",Netral,Positif,,False
+Museum Kereta Kraton (Wahanarata),5.0,Museum yang atraktif dan menarik selama di Jogja,Positif,Positif,,True
+Gunung Gambar,3.0,"Suasananya tenang, tapi fasilitas pendukungnya masih terbatas. Pemandangannya bagus, tapi jalurnya cukup melelahkan. Layak dicoba sekali.",Netral,Netral,,True
+Puncak Segoro,3.0,"Cukup. Bagus kalau datang pas cuaca cerah, kalau hujan jalannya licin. Udaranya sejuk, tapi fasilitas untuk pengunjung masih minim.",Netral,Negatif,,False
+Goa Pindul,2.0,Fasilitasnya kurang terawat dan banyak yang rusak.,Negatif,Negatif,,True
+Puncak Segoro,1.0,Agak menyesal datang ke sini. Toilet kotor dan airnya sering mati. Akses jalan menuju lokasi rusak dan berlubang. Belum tentu mau balik lagi.,Negatif,Netral,,False
+Wisata Bojong Asri,3.0,"Wisata Bojong Asri: Cukup. Biasa saja, cocok untuk mampir sebentar. Fasilitas cukup, tapi masih bisa dibenahi.",Netral,Negatif,,False
+Selopamioro Adventure Park,1.0,"Kuas puas karena ,mau karokean aj waktu d batasi",Negatif,Positif,,False
+Makam Raja Mataram Kotagede,5.0,Makam raja mataram belajar sejarah yg ada di sini,Positif,Negatif,,False
+Kampung Flory Jogja,1.0,"Kampung Flory Jogja: Tidak sesuai harapan. Papan petunjuk minim, sempat bingung cari lokasinya. Petugasnya kurang ramah dan terkesan cuek sama pengunjung. Tidak merekomendasikan.",Negatif,Negatif,,True
+Goa Tanding,3.0,"Lokasinya agak susah dicari tapi sampai sana cukup oke. Pemandangannya lumayan, jalannya yang kurang nyaman. Layak dicoba sekali.",Netral,Netral,,True
+Pantai Baru,5.0,Sangat cocok untuk teman-teman yang hobi mancing sama berburu sunsets refresing pikiran,Positif,Positif,,True
+MuseumKu Gerabah,5.0,rekomended,Positif,Positif,,True
+Nawang Jagad,1.0,ZONK,Negatif,Negatif,,True
+Pantai Barchan,2.0,Pantai Barchan: Jalan menuju pantai licin dan tidak ada penerangan. Warung di pinggir pantai mematok harga tinggi tanpa daftar harga.,Negatif,Negatif,,True
+Goa Selarong,5.0,Wsata sejarah ...kondisi.mulai sepi karena kurang promosi,Positif,Positif,,True
+Monumen Yogya Kembali,3.0,"Pelayanan petugas biasa saja, tidak buruk tidak juga istimewa.",Netral,Netral,,True
+Merapi Golf Yogyakarta,5.0,Tempatnya luas dan lapangannya terawat. Pelayanan professional. Suasananya juga nyaman banget,Positif,Positif,,True
+BKM Waterboom,5.0,Lumayan bisa ngadem,Positif,Positif,,True
+MuseumKu Gerabah,1.0,"MuseumKu Gerabah: Rasanya zonk, ekspektasi tinggi tapi kenyataannya jauh dari foto di internet. Pas datang suasananya sepi dan banyak area yang kelihatan terbengkalai.",Negatif,Negatif,,True
+Wisata Bojong Asri,2.0,"Wisata Bojong Asri: Agak menyesal datang ke sini. Banyak sampah berserakan, kesannya tidak dikelola dengan baik. Tidak ada tempat sampah dan tempat duduk yang memadai.",Negatif,Negatif,,True
+Museum Tani Jawa Indonesia,3.0,"Secara keseluruhan oke. Sesuai harga tiket sih, tidak lebih. Tiketnya murah, tapi tidak butuh waktu lama untuk berkeliling. Sebaiknya datang di hari biasa.",Netral,Netral,,True
+La Li Sa Farmer's Village,1.0,"Kurang puas. Petugasnya kurang ramah dan terkesan cuek sama pengunjung. Banyak sampah berserakan, kesannya tidak dikelola dengan baik. Toilet kotor dan airnya sering mati.",Negatif,Negatif,,True
+Pantai Ngrenehan,3.0,"Cukup. Paling enak datang sore hari, kalau siang cukup panas.",Netral,Netral,,True
+Pantai Baron,3.0,"Pantai Baron: Sudah lumayan tertata, hanya saja agak ramai. Parkirnya luas, tapi toiletnya kurang bersih. Layak dicoba sekali.",Netral,Netral,,True
+Goa Pindul,1.0,Tidak akan terulang,Negatif,Negatif,,True
+Selopamioro Adventure Park,5.0,Tempat nyantai yg sangat rekomended untuk melepas penat...,Positif,Positif,,True
+Wisata Alam Kembangsoka,5.0,"tempat jajanan baru, akhirnya nyoba dan cocok. rekomended buat kaum mendang mending, murah juga.",Positif,Positif,,True
+Kampung Wisata Rejowinangun,3.0,"Kampung Wisata Rejowinangun: Biasa saja, cocok untuk mampir sebentar. Tempatnya lumayan, tapi tidak ada yang terlalu istimewa. Semoga ke depannya makin baik.",Netral,Netral,,True
+Pantai Seruni,3.0,"Overall lumayan. Paling enak datang sore hari, kalau siang cukup panas. Pasirnya bersih di sisi tertentu, di sisi lain kurang terawat. Layak dicoba sekali.",Netral,Positif,,False
+Lumbung Mataraman Bendung,4.0,"Tempat nya bagus, perpaduan wisata pertanian dan wisata food court, ada bnyak stand makanan, malam Minggu ada live musik, permainan anak - anak, sewa sepeda listrik, melukis dll,",Positif,Positif,,True
+Gua Cokro,5.0,Tidak lagi menjadiobjek wisata namu masih dapat dikunjungi dan masih dibersihkan sehingga tidak terlalu terlihat bahwa kurang terawat. Semoga kedepannya Gua Cokro ini bisa kembali hidup seperti dulu,Positif,Positif,,True
+Bukit Panguk Kediwung,5.0,Sejuk dan bebas biaya apapun,Positif,Positif,,True
+Gua Jepang,2.0,"Sayang sekali. Sinyal hilang dan tidak ada petugas yang bisa ditanya. Tidak ada pagar pengaman di bagian yang curam, bahaya untuk anak-anak. Perlu evaluasi serius dari pengelola.",Negatif,Negatif,,True
+Bentara Budaya Yogyakarta,3.0,"Pelayanan petugas biasa saja, tidak buruk tidak juga istimewa. Semoga ke depannya makin baik.",Netral,Netral,,True
+Wisata Lava Merapi dan Batu Alien,5.0,Selasa 10 November 2026<br>5 armada barito dari wonosobo<br>outing class smas,Positif,Positif,,True
+Dam Beton,3.0,"Sesuai harga tiket sih, tidak lebih. Harga tiketnya wajar, kebersihan juga standar. Semoga ke depannya makin baik.",Netral,Netral,,True
+Karst Tubing,3.0,"Ada plus minusnya, kalau lewat boleh mampir.",Netral,Positif,,False
+Bukit Lintang Sewu,5.0,"such a pretty place, camping disini itungannya enak dan akses kamar mandinya gampang, lumayan bersih jugaa. tempatnya bersih dan rata, ada kayak jalan setapak dari batu batu juga kalau mau jalan jalan, kebetulan waktu disini bunganya lagi mekar mekarnya. viewnya bagus bgt bgt dari atas bukitnya, nightviewnya josjis",Positif,Positif,,True
+Asram Edupark,1.0,Asram Edupark: Kurang puas. Informasi jam buka di Google Maps tidak sesuai kenyataan. Warung di dalam banyak yang tutup dan tidak ada yang bisa dibeli. Fasilitasnya kurang terawat dan banyak yang rusak.,Negatif,Negatif,,True
+Kebun Plasma Nutfah Pisang ,1.0,"Agak menyesal datang ke sini. Pungutan di dalam lokasi banyak, jadi terasa mahal. Fasilitasnya kurang terawat dan banyak yang rusak. Mohon segera diperbaiki.",Negatif,Negatif,,True
+Candi Banyunibo,3.0,Menghibur,Netral,Netral,,True
+Kedung Pengilon,1.0,Air terjunnya udah hilang 😭😭😭😭😭,Negatif,Negatif,,True
+Pantai Pulangsawal,3.0,"Secara keseluruhan oke. Suasananya tenang, tapi fasilitas pendukungnya masih terbatas.",Netral,Netral,,True
+MuseumKu Gerabah,5.0,Seru banget bisa bikin gerabah sendiri dan ternyata makanan di restonya juga enak-enakk 😍,Positif,Positif,,True
+De Mangol View,3.0,"De Mangol View: Parkirnya luas, tapi toiletnya kurang bersih.",Netral,Negatif,,False
+Hutan Adat Wonosadi,1.0,Tidak ada tempat sampah dan tempat duduk yang memadai. Toilet kotor dan airnya sering mati.,Negatif,Negatif,,True
+Pantai Seruni,3.0,"Pantai Seruni: Secara keseluruhan oke. Pasirnya bersih di sisi tertentu, di sisi lain kurang terawat. Cukup menarik untuk dikunjungi sekali. Sebaiknya datang di hari biasa.",Netral,Positif,,False
+Goa Cerme,1.0,"Banyak sampah berserakan, kesannya tidak dikelola dengan baik. Perlu evaluasi serius dari pengelola.",Negatif,Negatif,,True
+Mangrove Jembatan Api - Api,1.0,Mangrove Jembatan Api - Api: Kecewa. Tempat parkirnya sempit dan ada tarif tambahan yang tidak jelas. Tidak ada tempat sampah dan tempat duduk yang memadai. Semoga pengelola mau berbenah.,Negatif,Negatif,,True
+Candi Banyunibo,1.0,"Candi Banyunibo: Jam buka berubah-ubah dan sempat datang pas tutup. Pemandu tidak menjelaskan dengan baik, hanya menyuruh melihat sendiri. Semoga pengelola mau berbenah.",Negatif,Negatif,,True
+Pinus Sari,5.0,"Di sarankan pagi"" dapat view yang oke",Positif,Positif,,True
+Curug Banyunibo,1.0,"Tidak sesuai harapan. Airnya sedikit sekali, tidak seperti yang ada di foto. Toilet kotor dan airnya sering mati.",Negatif,Negatif,,True
+Kolam Renang Dian Tirta,2.0,"Sayang sekali. Kantinnya mahal dan porsinya kecil. Banyak sampah berserakan, kesannya tidak dikelola dengan baik. Rasanya zonk, ekspektasi tinggi tapi kenyataannya jauh dari foto di internet.",Negatif,Negatif,,True
+Museum Sandi,5.0,Bagus dan luar biasa,Positif,Positif,,True
+Kolam Renang Kotak Kayu,1.0,Kolam Renang Kotak Kayu: Air kolamnya keruh dan bau kaporit menyengat. Loker terbatas dan sebagian rusak.,Negatif,Negatif,,True
+Geoforest Watu Payung,3.0,Secara keseluruhan oke. Cukup menarik untuk dikunjungi sekali. Mungkin lain waktu coba lagi.,Netral,Netral,,True
+Ullen Sentalu Museum,3.0,"Tiketnya murah, tapi tidak butuh waktu lama untuk berkeliling. Layak dicoba sekali.",Netral,Positif,,False
+Pantai Glagah,4.0,Apik kok sekarang,Positif,Positif,,True
+Gunung Kendil,1.0,"Gunung Kendil: Ruang ganti kotor dan banyak pintu yang tidak bisa dikunci. Papan petunjuk minim, sempat bingung cari lokasinya. Loker terbatas dan sebagian rusak.",Negatif,Negatif,,True
+Wisata Watu Gendong,3.0,"Overall lumayan. Biasa saja, cocok untuk mampir sebentar. Suasananya tenang, tapi fasilitas pendukungnya masih terbatas. Sebaiknya datang di hari biasa.",Netral,Netral,,True
+Edum Park Tegaldowo,3.0,"Tiket per orang 10ribu, anak-anak di bawah 100cm free. Kalau datang kesini untuk berenang, kolamnya luas, bagus, airnya jernih dan bersih.<br>Ada beberapa tempat yang dapat digunakan sekedar bersantai dan cukup teduh.<br><br>Tapi untuk beberapa wahana dan fasilitas lain sepertinya perlu perawatan dan perbaikan lagi agar lebih mantap.<br><br>Semoga sukses selalu, Edumpark.",Netral,Positif,,False
+Museum Wayang Beber Sekartaji,5.0,"Sebuah museum yang menyimpan koleksi wayang beber, naskah kuno, lontar juga artefak seputar wayang. Koleksi dari maestro Tugiman Hadisuwarno, Dani Iswardana, Agus Nuryanto dan banyak seniman lain. Ada beberapa ruang di sini. Mulai dari Ruang Sabda, Ruang Palon, dan Ruang Serat. Tak sekedar memajang koleksi budaya, tempat ini menjadi wahana pendidikan, pelestarian dan promosi seni tradisi Nusantara. Sangat bagus dikunjungi generasi muda sebagai wahana mengenal budaya nenek moyang.",Positif,Positif,,True
+Gunung Gambar,3.0,"Gunung Gambar: Ada plus minusnya, kalau lewat boleh mampir. Layak dicoba sekali.",Netral,Positif,,False
+Wisata Taman Sari,5.0,"It's picturesque, it's good for a side trip if you have time to go around town.",Positif,Positif,,True
+Museum Pangeran Diponegoro,2.0,Museum Pangeran Diponegoro: Akses jalan menuju lokasi rusak dan berlubang. Petugasnya kurang ramah dan terkesan cuek sama pengunjung.,Negatif,Negatif,,True
+Merapi Farma Herbal,3.0,"Secara keseluruhan oke. Bagus untuk foto-foto, tapi tidak ada banyak aktivitas. Pemandangannya lumayan, jalannya yang kurang nyaman.",Netral,Netral,,True
+Tirta Taman Sari,3.0,"Sering renang di sini dari kecil sampai sekarang umur 30, tapi kok ya sampai skrg permasalahannya selalu sama, kamar mandi/ruang ganti selalu kotor dan kurang layak pakai (lantai kotor spt tdk pernah disikat, pintu byk yg tdk bisa dikunci, pintu bolong2, jorok), fasilitas tdk terurus, ditambah skrg air kolamnya nya hijau sekali dan tdk enak dipandang, sampai dasarnya saja tdk kelihatan, pdhl dulu warnanya biru jernih. Tiket sudah naik tapi knp tdk dibarengi dg perbaikan fasilitasnya, justru terkesan semakin memprihatinkan. Saya lihat jg sudah byk pengunjung yg menyampaikan kritikan tp tetap tdk ada perbaikan. Eman2 kalau sampai terjadi penurunan pengunjung dan berujung sepi, mohon ditindaklanjuti",Netral,Netral,,True
+Museum Pagelaran,2.0,"Museum Pagelaran: Jujur kurang nyaman. Akses jalan menuju lokasi rusak dan berlubang. Warung di dalam banyak yang tutup dan tidak ada yang bisa dibeli. Bangunannya perlu direnovasi, banyak bagian yang rusak.",Negatif,Negatif,,True
+Watu Mabur Mangunan,3.0,"Watu Mabur Mangunan: Suasananya tenang, tapi fasilitas pendukungnya masih terbatas. Lokasinya agak susah dicari tapi sampai sana cukup oke.",Netral,Netral,,True
+Curug Pulosari,2.0,Spot fotonya rusak dan tidak diperbaiki. Akses jalan menuju lokasi rusak dan berlubang.,Negatif,Negatif,,True
+Wisata Lava Merapi dan Batu Alien,2.0,Agak menyesal datang ke sini. Pas datang suasananya sepi dan banyak area yang kelihatan terbengkalai. Perlu evaluasi serius dari pengelola.,Negatif,Netral,,False
+Jungwok Blue Ocean,3.0,"Jungwok Blue Ocean: Sesuai harga tiket sih, tidak lebih. Semoga ke depannya makin baik.",Netral,Netral,,True
+Bebadan Museum Puro Pakualam,3.0,Bebadan Museum Puro Pakualam: Overall lumayan. Lokasinya agak susah dicari tapi sampai sana cukup oke. Sebaiknya bawa bekal sendiri karena warung terbatas. Layak dicoba sekali.,Netral,Positif,,False
+Museum Bahari Yogyakarta,5.0,Hotelnya mantep banget luas dan nyaman,Positif,Negatif,,False
+Lumbung Mataraman Kedungpoh,2.0,"Tidak sesuai harapan. Papan petunjuk minim, sempat bingung cari lokasinya. Harga tiketnya tidak sebanding dengan apa yang didapat. Semoga pengelola mau berbenah.",Negatif,Netral,,False
+UPT Taman Budaya Yogyakarta,3.0,"Harga tiketnya wajar, kebersihan juga standar. Mungkin lain waktu coba lagi.",Netral,Positif,,False
+Ibarbo Park,4.0,Toiletnya mohon diperhatikan.. Kotor sekaliii,Positif,Negatif,,False
+Jurang Tembelan Kanigoro,2.0,Jalur menuju lokasi terjal dan tidak terawat. Banyak sampah pengunjung di sepanjang jalur. Harga tiketnya tidak sebanding dengan apa yang didapat.,Negatif,Netral,,False
+Bendung Lepen,3.0,"Bendung Lepen: Suasananya tenang, tapi fasilitas pendukungnya masih terbatas. Layak dicoba sekali.",Netral,Negatif,,False
