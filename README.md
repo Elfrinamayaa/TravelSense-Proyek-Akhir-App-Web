@@ -69,46 +69,6 @@ Bot **satu arah** yang mengirim notifikasi otomatis ke admin secara realtime:
 
 ---
 
-## 📁 Struktur Folder
-
-```
-Proyek Akhir_TravelSense/
-├── app/
-│   ├── app.py                  # Aplikasi utama Flask
-│   ├── create_admin.py         # Membuat / menaikkan akun admin
-│   ├── daily_report.py         # Rekap harian ke Telegram
-│   ├── get_chat_id.py          # Mengambil chat ID Telegram admin
-│   ├── test_bot.py             # Cek koneksi bot Telegram
-│   ├── database/
-│   │   └── db.py               # Koneksi & inisialisasi SQLite
-│   ├── routes/
-│   │   ├── auth.py             # Login, register, logout
-│   │   ├── auth_required.py    # Decorator login_required & admin_required
-│   │   ├── admin.py            # Panel admin
-│   │   ├── chatbot.py          # Travel Assistant
-│   │   ├── dashboard.py        # Dashboard analitik
-│   │   └── reviews.py          # Kirim & hapus ulasan
-│   ├── utils/
-│   │   ├── sentiment.py        # Prediksi sentimen
-│   │   ├── categories.py       # Kategori destinasi otomatis
-│   │   └── telegram_bot.py     # Bot notifikasi Telegram
-│   ├── templates/              # File HTML (Jinja2) + partials/ + admin/
-│   └── static/                 # CSS, JavaScript, gambar
-├── data/
-│   └── clean/
-│       ├── destinasi_clean.csv
-│       └── ulasan_sentiment.csv
-├── models/
-│   ├── sentiment_logistic_regression.pkl
-│   └── tfidf_vectorizer.pkl
-├── notebooks/                  # Notebook preprocessing, training, clustering
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
-
----
-
 ## 🚀 Instalasi
 
 ### 1. Clone repository
