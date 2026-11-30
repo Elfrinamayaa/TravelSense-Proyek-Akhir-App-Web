@@ -1,0 +1,328 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage Destinations{% endblock %}
+{% block page_title %}Destinations{% endblock %}
+
+{% block content %}
+
+<div class="page-wrap">
+
+    <!-- ================= PAGE INTRO ================= -->
+    <section class="page-intro">
+
+        <div>
+            <span class="section-label">DESTINATION MANAGEMENT</span>
+            <h1>Manage Destinations.</h1>
+            <p>Tambah, ubah, dan hapus destinasi wisata di seluruh Yogyakarta.</p>
+        </div>
+
+        <button type="button" class="primary-btn" id="openAddDestination">
+            <i class="fa-solid fa-plus"></i>
+            Add Destination
+        </button>
+
+    </section>
+
+
+    <!-- ================= SUMMARY ================= -->
+    <section class="summary-grid three">
+
+        <div class="summary-card">
+            <div class="summary-icon gold">
+                <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <div class="summary-info">
+                <span>Total Destinations</span>
+                <h3>{{ total_destinations }}</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon blue">
+                <i class="fa-solid fa-map"></i>
+            </div>
+            <div class="summary-info">
+                <span>Regions</span>
+                <h3>{{ total_regions }}</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon green">
+                {% if has_category %}
+                    <i class="fa-solid fa-tags"></i>
+                {% else %}
+                    <i class="fa-solid fa-earth-asia"></i>
+                {% endif %}
+            </div>
+            <div class="summary-info">
+                {% if has_category %}
+                    <span>Categories</span>
+                    <h3>{{ total_categories }}</h3>
+                {% else %}
+                    <span>Tourism Area</span>
+                    <h3>DIY</h3>
+                {% endif %}
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ================= TOOLBAR ================= -->
+    <section class="toolbar">
+
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text"
+                   id="destinationSearch"
+                   placeholder="Search destination..."
+                   autocomplete="off">
+        </div>
+
+        <select class="filter-select" id="regionFilter">
+            <option value="">All Regions</option>
+            {% for region in regions %}
+            <option value="{{ region|lower }}">{{ region }}</option>
+            {% endfor %}
+        </select>
+
+    </section>
+
+
+    <!-- ================= TABLE ================= -->
+    <section class="table-card">
+
+        <div class="table-header">
+            <h3>Destination Directory</h3>
+            <span id="destinationCount">{{ destinations|length }} destinations</span>
+        </div>
+
+        <div class="table-scroll">
+
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th>Destination</th>
+                        <th>Region</th>
+                        {% if has_category %}<th>Category</th>{% endif %}
+                        <th>Coordinates</th>
+                        <th class="th-actions">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for destination in destinations %}
+
+                <tr class="destination-row"
+                    data-id="{{ destination.id }}"
+                    data-name="{{ destination.name }}"
+                    data-region="{{ destination.region }}"
+                    data-category="{{ destination.category }}"
+                    data-description="{{ destination.description }}"
+                    data-latitude="{{ destination.latitude }}"
+                    data-longitude="{{ destination.longitude }}"
+                    data-image="{{ destination.image_raw }}"
+                    data-image-url="{{ destination.image }}"
+                    data-search="{{ (destination.name ~ ' ' ~ destination.region ~ ' ' ~ destination.category)|lower }}">
+
+                    <td>
+                        <div class="destination-name">
+                            <img src="{{ destination.image or url_for('static', filename='images/tugu-jogja.jpeg') }}"
+                                 class="destination-image"
+                                 alt="{{ destination.name }}"
+                                 loading="lazy"
+                                 onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/tugu-jogja.jpeg') }}';">
+                            <div>
+                                <strong>{{ destination.name }}</strong>
+                                <span>ID #{{ destination.id }}</span>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="region-badge">{{ destination.region }}</span>
+                    </td>
+
+                    {% if has_category %}
+                    <td>{{ destination.category or '-' }}</td>
+                    {% endif %}
+
+                    <td class="coord-cell">
+                        {% if destination.latitude and destination.longitude %}
+                            {{ destination.latitude }}, {{ destination.longitude }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <div class="action-buttons">
+
+                            <button type="button" class="action-btn view js-view-destination" title="View">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+
+                            <button type="button" class="action-btn edit js-edit-destination" title="Edit">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+
+                            <form method="POST"
+                                  action="{{ url_for('admin.delete_destination', destination_id=destination.id) }}"
+                                  class="js-confirm-form"
+                                  data-confirm='Hapus destinasi "{{ destination.name }}"? Tindakan ini tidak bisa dibatalkan.'>
+                                <button type="submit" class="action-btn delete" title="Delete">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </form>
+
+                        </div>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <div class="empty-table" id="destinationEmpty" {% if destinations %}hidden{% endif %}>
+                <i class="fa-solid fa-map-location-dot"></i>
+                <p>No destinations found.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block modals %}
+
+<!-- ================= ADD / EDIT MODAL ================= -->
+<div class="modal" id="destinationModal" aria-hidden="true">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="destinationModalTitle">Add Destination</h2>
+            <button type="button" class="modal-close js-close-modal" aria-label="Tutup">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form method="POST"
+              id="destinationForm"
+              action="{{ url_for('admin.add_destination') }}"
+              data-add-action="{{ url_for('admin.add_destination') }}"
+              data-edit-action="{{ url_for('admin.edit_destination', destination_id='__ID__') }}">
+
+            <div class="form-group">
+                <label for="fieldName">Destination Name</label>
+                <input type="text" id="fieldName" name="name"
+                       placeholder="Enter destination name" required minlength="3">
+            </div>
+
+            <div class="form-group">
+                <label for="fieldRegion">Region</label>
+                <select id="fieldRegion" name="region" required>
+                    <option value="">Choose region</option>
+                    {% for region in regions %}
+                    <option value="{{ region }}">{{ region }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            {% if has_category %}
+            <div class="form-group">
+                <label for="fieldCategory">Category</label>
+                <input type="text" id="fieldCategory" name="category"
+                       placeholder="e.g. Nature, Culture, Beach">
+            </div>
+            {% endif %}
+
+            {% if has_description %}
+            <div class="form-group">
+                <label for="fieldDescription">Description</label>
+                <textarea id="fieldDescription" name="description"
+                          placeholder="Describe the destination..."></textarea>
+            </div>
+            {% endif %}
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fieldLatitude">Latitude</label>
+                    <input type="text" id="fieldLatitude" name="latitude"
+                           placeholder="-7.7956" inputmode="decimal">
+                </div>
+
+                <div class="form-group">
+                    <label for="fieldLongitude">Longitude</label>
+                    <input type="text" id="fieldLongitude" name="longitude"
+                           placeholder="110.3695" inputmode="decimal">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="fieldImage">Image (URL atau nama file di static/images)</label>
+                <input type="text" id="fieldImage" name="image"
+                       placeholder="https://... atau heha-forest.jpg">
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn js-close-modal">Cancel</button>
+                <button type="submit" class="dark-btn" id="destinationSubmit">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <span>Save Destination</span>
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= VIEW MODAL ================= -->
+<div class="modal" id="destinationViewModal" aria-hidden="true">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Destination Details</h2>
+            <button type="button" class="modal-close js-close-modal" aria-label="Tutup">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <img src="" alt="" class="detail-image" id="viewImage"
+             data-fallback="{{ url_for('static', filename='images/tugu-jogja.jpeg') }}"
+             onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/tugu-jogja.jpeg') }}';">
+
+        <div class="detail-body">
+            <h3 id="viewName"></h3>
+            <p class="detail-meta">
+                <span><i class="fa-solid fa-location-dot"></i> <span id="viewRegion"></span></span>
+                <span id="viewCategoryWrap"><i class="fa-solid fa-tag"></i> <span id="viewCategory"></span></span>
+            </p>
+            <p id="viewDescription" class="detail-text"></p>
+            <p class="detail-meta">
+                <span><i class="fa-solid fa-map-pin"></i> <span id="viewCoords"></span></span>
+                <a href="#" target="_blank" id="viewMapLink" class="panel-link">
+                    Open in Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

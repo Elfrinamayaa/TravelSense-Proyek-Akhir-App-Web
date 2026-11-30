@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ destination.nama_destinasi }} | TravelSense</title>
+
+    <!-- explore.css: warna, reset, dan footer yang sama dengan halaman Explore -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/explore.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/destination.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+{% include 'partials/navbar.html' %}
+
+{% set has_coords = destination.latitude != '' and destination.longitude != '' %}
+
+
+<!-- ================= HERO ================= -->
+<section class="detail-hero">
+
+    <div class="detail-hero-media">
+        <div class="detail-hero-placeholder">
+            <i class="fa-solid {{ destination.kategori_icon }}"></i>
+        </div>
+
+        {% if destination.gambar %}
+        <img src="{{ destination.gambar }}"
+             alt="{{ destination.nama_destinasi }}"
+             onerror="this.remove();">
+        {% endif %}
+    </div>
+
+    <div class="detail-hero-overlay"></div>
+
+    <div class="detail-hero-content">
+
+        <a href="{{ url_for('explore') }}" class="detail-back">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Explore
+        </a>
+
+        <div class="detail-badges">
+            <span class="detail-badge gold">
+                <i class="fa-solid {{ destination.kategori_icon }}"></i>
+                {{ destination.kategori_label }}
+            </span>
+
+            <span class="detail-badge">
+                <i class="fa-solid fa-location-dot"></i>
+                {{ destination.kabupaten_kota }}
+            </span>
+        </div>
+
+        <h1>{{ destination.nama_destinasi }}</h1>
+
+        <div class="detail-hero-rating">
+            {% if summary.total %}
+                <span class="stars">
+                    {% for i in range(1, 6) %}
+                        {% if summary.avg_rating >= i %}
+                            <i class="fa-solid fa-star"></i>
+                        {% elif summary.avg_rating >= i - 0.5 %}
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        {% else %}
+                            <i class="fa-regular fa-star"></i>
+                        {% endif %}
+                    {% endfor %}
+                </span>
+                <strong>{{ summary.avg_rating }}</strong>
+                <span>· {{ summary.total }} ulasan</span>
+            {% else %}
+                <span>Belum ada ulasan</span>
+            {% endif %}
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTENT ================= -->
+<main class="detail-section">
+
+    <div class="detail-container">
+
+        <!-- ===== KIRI ===== -->
+        <div class="detail-main">
+
+            <!-- TENTANG -->
+            <section class="detail-card">
+
+                <span class="section-eyebrow">ABOUT THIS PLACE</span>
+                <h2 class="detail-title">Tentang destinasi</h2>
+
+                <p class="detail-text">
+                    <strong>{{ destination.nama_destinasi }}</strong> adalah destinasi wisata
+                    kategori <strong>{{ destination.kategori_label }}</strong> yang berada di
+                    {{ destination.kabupaten_kota }}, Daerah Istimewa Yogyakarta.
+                    {% if summary.total %}
+                    Berdasarkan {{ summary.total }} ulasan pengunjung, destinasi ini mendapat
+                    rata-rata rating {{ summary.avg_rating }} dari 5, dengan
+                    {{ summary.positive_pct }}% ulasan bersentimen positif.
+                    {% else %}
+                    Belum ada ulasan untuk destinasi ini. Jadilah yang pertama berbagi pengalaman.
+                    {% endif %}
+                </p>
+
+                <div class="detail-facts">
+                    <div class="fact">
+                        <i class="fa-solid fa-star"></i>
+                        <div>
+                            <span>Rating rata-rata</span>
+                            <strong>{{ summary.avg_rating if summary.total else '-' }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="fact">
+                        <i class="fa-solid fa-comments"></i>
+                        <div>
+                            <span>Total ulasan</span>
+                            <strong>{{ summary.total }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="fact">
+                        <i class="fa-solid fa-face-smile"></i>
+                        <div>
+                            <span>Ulasan positif</span>
+                            <strong>{{ summary.positive_pct if summary.total else 0 }}%</strong>
+                        </div>
+                    </div>
+
+                    <div class="fact">
+                        <i class="fa-solid fa-map-pin"></i>
+                        <div>
+                            <span>Koordinat</span>
+                            <strong class="small">
+                                {% if has_coords %}
+                                    {{ '%.4f'|format(destination.latitude|float) }},
+                                    {{ '%.4f'|format(destination.longitude|float) }}
+                                {% else %}-{% endif %}
+                            </strong>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ANALISIS SENTIMEN -->
+            <section class="detail-card">
+
+                <span class="section-eyebrow">VISITOR SENTIMENT</span>
+                <h2 class="detail-title">Apa kata pengunjung</h2>
+
+                {% if summary.total %}
+
+                <div class="sentiment-stack" aria-label="Distribusi sentimen">
+                    {% if summary.positive %}<span class="seg positive" style="width: {{ summary.positive_pct }}%;"></span>{% endif %}
+                    {% if summary.neutral %}<span class="seg neutral" style="width: {{ summary.neutral_pct }}%;"></span>{% endif %}
+                    {% if summary.negative %}<span class="seg negative" style="width: {{ summary.negative_pct }}%;"></span>{% endif %}
+                    {% if summary.pending %}<span class="seg pending" style="width: {{ summary.pending_pct }}%;"></span>{% endif %}
+                </div>
+
+                <div class="sentiment-legend">
+                    <span><i class="dot positive"></i> Positive <strong>{{ summary.positive }}</strong> ({{ summary.positive_pct }}%)</span>
+                    <span><i class="dot neutral"></i> Neutral <strong>{{ summary.neutral }}</strong> ({{ summary.neutral_pct }}%)</span>
+                    <span><i class="dot negative"></i> Negative <strong>{{ summary.negative }}</strong> ({{ summary.negative_pct }}%)</span>
+                    {% if summary.pending %}
+                    <span><i class="dot pending"></i> Pending <strong>{{ summary.pending }}</strong></span>
+                    {% endif %}
+                </div>
+
+                <div class="detail-split">
+
+                    <!-- RATING -->
+                    <div>
+                        <h3 class="detail-subtitle">Sebaran rating</h3>
+
+                        {% for star, count in rating_counts.items() %}
+                        {% set width = (count / summary.total * 100) if summary.total else 0 %}
+                        <div class="rating-row">
+                            <span class="rating-label">{{ star }} <i class="fa-solid fa-star"></i></span>
+                            <div class="rating-track">
+                                <div class="rating-fill" style="width: {{ width|round(1) }}%;"></div>
+                            </div>
+                            <span class="rating-count">{{ count }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- TOPIK K-MEANS -->
+                    <div>
+                        <h3 class="detail-subtitle">Topik yang sering dibahas</h3>
+
+                        {% if topics %}
+                        <div class="topic-tags">
+                            {% for topic, count in topics %}
+                            <span class="topic-tag">
+                                {{ topic }}
+                                <small>{{ count }}</small>
+                            </span>
+                            {% endfor %}
+                        </div>
+                        <p class="detail-note">Hasil pengelompokan ulasan dengan K-Means.</p>
+                        {% else %}
+                        <p class="detail-note">Belum ada data topik untuk destinasi ini.</p>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                {% else %}
+
+                <div class="detail-empty">
+                    <i class="fa-regular fa-comment-dots"></i>
+                    <p>Belum ada ulasan, jadi analisis sentimen belum tersedia.</p>
+                </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- DAFTAR ULASAN -->
+            <section class="detail-card" id="reviews">
+
+                <div class="detail-card-head">
+                    <div>
+                        <span class="section-eyebrow">TRAVELER STORIES</span>
+                        <h2 class="detail-title">Ulasan pengunjung</h2>
+                    </div>
+
+                    <span class="detail-count">{{ reviews|length }} ulasan</span>
+                </div>
+
+                {% if reviews %}
+
+                <div class="review-list" id="reviewList">
+
+                    {% for review in reviews %}
+                    {% set s_key = review.sentiment|lower %}
+
+                    <article class="review-item {% if loop.index > 4 %}is-hidden{% endif %}">
+
+                        <div class="review-top">
+                            <div class="review-user">
+                                <span class="review-avatar"><i class="fa-solid fa-user"></i></span>
+                                <div>
+                                    <strong>{{ review.username }}</strong>
+                                    <span>{{ review.created_at|format_date }} · {{ review.source }}</span>
+                                </div>
+                            </div>
+
+                            <span class="sentiment-pill {{ s_key }}">{{ review.sentiment }}</span>
+                        </div>
+
+                        <div class="review-stars">
+                            {% for i in range(1, 6) %}
+                                <i class="{% if i <= review.rating %}fa-solid{% else %}fa-regular{% endif %} fa-star"></i>
+                            {% endfor %}
+                        </div>
+
+                        <p class="review-body">{{ review.review_text }}</p>
+
+                    </article>
+
+                    {% endfor %}
+
+                </div>
+
+                {% if reviews|length > 4 %}
+                <button type="button" class="detail-more" id="showMoreReviews">
+                    Tampilkan semua ulasan ({{ reviews|length }})
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                {% endif %}
+
+                {% else %}
+
+                <div class="detail-empty">
+                    <i class="fa-regular fa-comments"></i>
+                    <p>Belum ada ulasan untuk destinasi ini.</p>
+                </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+
+        <!-- ===== KANAN ===== -->
+        <aside class="detail-side">
+
+            <!-- PETA -->
+            <section class="detail-card">
+
+                <span class="section-eyebrow">LOCATION</span>
+                <h2 class="detail-title small">Lokasi di peta</h2>
+
+                {% if has_coords %}
+                <div class="map-frame">
+                    <iframe
+                        title="Peta {{ destination.nama_destinasi }}"
+                        src="https://maps.google.com/maps?q={{ destination.latitude }},{{ destination.longitude }}&z=14&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+
+                <a class="detail-btn"
+                   href="https://www.google.com/maps/dir/?api=1&destination={{ destination.latitude }},{{ destination.longitude }}"
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-route"></i>
+                    Petunjuk arah
+                </a>
+                {% else %}
+                <p class="detail-note">Koordinat destinasi belum tersedia.</p>
+                {% endif %}
+
+            </section>
+
+
+            <!-- TULIS ULASAN -->
+            <section class="detail-card" id="write-review">
+
+                <span class="section-eyebrow">SHARE YOUR STORY</span>
+                <h2 class="detail-title small">Tulis ulasan</h2>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% for category, message in messages %}
+                    <div class="detail-flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endwith %}
+
+                <form action="{{ url_for('reviews.submit_review') }}"
+                      method="POST"
+                      id="detailReviewForm">
+
+                    <input type="hidden" name="destination_name" value="{{ destination.nama_destinasi }}">
+                    <input type="hidden" name="next" value="{{ request.path }}#write-review">
+                    <input type="hidden" name="rating" id="detailRating">
+
+                    <label class="detail-label">Rating kamu</label>
+
+                    <div class="star-input" id="starInput">
+                        {% for i in range(1, 6) %}
+                        <button type="button" data-value="{{ i }}" aria-label="{{ i }} bintang">
+                            <i class="fa-regular fa-star"></i>
+                        </button>
+                        {% endfor %}
+                    </div>
+
+                    <span class="star-caption" id="starCaption">Pilih rating</span>
+
+                    <label class="detail-label" for="detailText">Pengalaman kamu</label>
+
+                    <textarea id="detailText"
+                              name="review_text"
+                              rows="5"
+                              maxlength="1000"
+                              placeholder="Ceritakan pengalamanmu di {{ destination.nama_destinasi }}..."
+                              required></textarea>
+
+                    <div class="detail-textarea-foot">
+                        <span>Minimal 10 karakter</span>
+                        <span id="detailCounter">0 / 1000</span>
+                    </div>
+
+                    <button type="submit" class="detail-btn dark" id="detailSubmit">
+                        Kirim ulasan
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                    <p class="detail-note center">
+                        Sentimen ulasanmu akan dianalisis otomatis.
+                    </p>
+
+                </form>
+
+            </section>
+
+
+            <!-- DESTINASI TERDEKAT -->
+            {% if nearby %}
+            <section class="detail-card">
+
+                <span class="section-eyebrow">NEARBY</span>
+                <h2 class="detail-title small">Destinasi terdekat</h2>
+
+                <div class="nearby-list">
+                    {% for item in nearby %}
+                    <a href="{{ url_for('destination_detail', destination_id=item.id) }}" class="nearby-item">
+
+                        <div class="nearby-thumb">
+                            <i class="fa-solid {{ item.kategori_icon }}"></i>
+                            {% if item.gambar %}
+                            <img src="{{ item.gambar }}" alt="{{ item.nama_destinasi }}"
+                                 loading="lazy" onerror="this.remove();">
+                            {% endif %}
+                        </div>
+
+                        <div class="nearby-info">
+                            <strong>{{ item.nama_destinasi }}</strong>
+                            <span>{{ item.kategori_label }} · {{ item.distance }} km</span>
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right nearby-arrow"></i>
+                    </a>
+                    {% endfor %}
+                </div>
+
+            </section>
+            {% endif %}
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+            <a href="{{ url_for('home') }}" class="logo footer-logo">
+                <span class="logo-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </span>
+                TravelSense
+            </a>
+
+            <p>
+                Find places. Make memories.<br>
+                Explore Yogyakarta.
+            </p>
+        </div>
+
+        <div class="footer-navigation">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('explore') }}">Explore</a>
+            <a href="{{ url_for('reviews') }}">Reviews</a>
+            <a href="{{ url_for('assistant') }}">Assistant</a>
+            <a href="{{ url_for('dashboard.dashboard_page') }}">Dashboard</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 TravelSense. Explore beyond the ordinary.</p>
+    </div>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/destination.js') }}"></script>
+
+</body>
+</html>

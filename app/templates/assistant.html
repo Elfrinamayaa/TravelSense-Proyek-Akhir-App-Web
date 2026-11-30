@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travel Assistant - TravelSense</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* ================= GENERAL ================= */
+
+body {
+    background: #f8f7f4;
+}
+
+.assistant-section {
+    padding: 30px 4%;
+}
+
+.assistant-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 350px minmax(0, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* ================= LEFT PANEL ================= */
+
+.assistant-info {
+    min-height: 560px;
+    border-radius: 20px;
+    padding: 30px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(20, 35, 53, 0.35),
+            rgba(20, 35, 53, 0.88)
+        ),
+        url("{{ url_for('static', filename='images/tugu-jogja.jpeg') }}");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.assistant-label {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 9px 12px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.15);
+}
+
+.assistant-info h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    line-height: 1.35;
+    font-weight: 500;
+    margin: 22px 0 15px;
+}
+
+.assistant-info h1 span {
+    color: #e4c38b;
+}
+
+.assistant-info p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.82);
+}
+
+.assistant-info-bottom p {
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.assistant-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.assistant-tags span {
+    font-size: 11px;
+    padding: 8px 11px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.18);
+}
+
+/* ================= CHAT PANEL ================= */
+
+.chat-panel {
+    height: 560px;
+    background: #fff;
+    border: 1px solid #ebe8e2;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 20px rgba(30,45,65,0.04);
+}
+
+/* HEADER */
+
+.chat-header {
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #f0eee9;
+    background: #fff;
+}
+
+.chat-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #1c314c;
+    color: #e5c58b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-header-info h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    color: #1c314c;
+}
+
+.chat-header-info p {
+    margin: 0;
+    font-size: 11px;
+    color: #888;
+}
+
+.online-dot {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    border-radius: 50%;
+    background: #56b889;
+    margin-right: 5px;
+}
+
+/* ================= CHAT BODY ================= */
+
+.chat-messages {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #faf9f6;
+    min-height: 0;
+}
+
+/* MESSAGE */
+
+.message {
+    display: flex;
+    gap: 9px;
+    max-width: 85%;
+}
+
+.message.bot {
+    align-self: flex-start;
+}
+
+.message.user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.message-avatar {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+}
+
+.bot .message-avatar {
+    background: #1c314c;
+    color: #e5c58b;
+}
+
+.user .message-avatar {
+    background: #eae5dc;
+    color: #1c314c;
+}
+
+.message-content {
+    padding: 12px 15px;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-line;
+    border-radius: 14px;
+}
+
+.bot .message-content {
+    background: #fff;
+    color: #3d4652;
+    border: 1px solid #eeeae4;
+    border-top-left-radius: 4px;
+}
+
+.user .message-content {
+    background: #1c314c;
+    color: white;
+    border-top-right-radius: 4px;
+}
+
+/* ================= SUGGESTIONS ================= */
+
+.chat-suggestions {
+    padding: 14px 20px;
+    background: #faf9f6;
+}
+
+.chat-suggestions p {
+    font-size: 10px;
+    color: #999;
+    margin: 0 0 10px;
+}
+
+.suggestion-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.suggestion-list button {
+    padding: 8px 12px;
+    border: 1px solid #e8e3da;
+    background: #fff;
+    color: #1c314c;
+    border-radius: 20px;
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.suggestion-list button:hover {
+    background: #1c314c;
+    color: white;
+    border-color: #1c314c;
+}
+
+/* ================= INPUT ================= */
+
+.chat-input-area {
+    padding: 14px 18px;
+    background: white;
+    border-top: 1px solid #efede8;
+}
+
+.chat-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8f6f2;
+    border: 1px solid #eae5dc;
+    border-radius: 30px;
+    padding: 5px 7px 5px 15px;
+}
+
+.chat-input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+}
+
+.chat-input-wrapper button {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #1c314c;
+    color: #e5c58b;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.chat-input-wrapper button:hover {
+    background: #294866;
+}
+
+.chat-disclaimer {
+    text-align: center;
+    font-size: 9px;
+    color: #aaa;
+    margin: 8px 0 0;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1000px) {
+
+    .assistant-container {
+        grid-template-columns: 290px minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .assistant-section {
+        padding: 20px 15px;
+    }
+
+    .assistant-container {
+        grid-template-columns: 1fr;
+    }
+
+    .assistant-info {
+        min-height: 300px;
+    }
+
+    .chat-panel {
+        height: 560px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .assistant-info {
+        padding: 24px;
+    }
+
+    .assistant-info h1 {
+        font-size: 28px;
+    }
+
+    .chat-panel {
+        height: 600px;
+    }
+
+    .chat-messages {
+        padding: 15px;
+    }
+
+    .message {
+        max-width: 95%;
+    }
+
+}
+
+</style>
+    <!-- NAVBAR BERSAMA -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+{% include 'partials/navbar.html' %}
+
+
+<!-- ASSISTANT -->
+
+<section class="assistant-section">
+
+    <div class="assistant-container">
+
+        <!-- LEFT -->
+
+        <div class="assistant-info">
+
+            <div class="assistant-info-top">
+
+                <div class="assistant-label">
+                    <i class="fa-solid fa-sparkles"></i>
+                    TRAVELSENSE ASSISTANT
+                </div>
+
+                <h1>
+                    Your Next Journey,
+                    <span>Starts Here.</span>
+                </h1>
+
+                <p>
+                    Bingung mau liburan ke mana?
+                    Ceritakan perjalanan yang kamu inginkan dan
+                    temukan destinasi menarik di Yogyakarta.
+                </p>
+
+            </div>
+
+            <div class="assistant-info-bottom">
+
+                <p>EXPLORE WHAT YOU LOVE</p>
+
+                <div class="assistant-tags">
+                    <span>🌊 Beach</span>
+                    <span>🌿 Nature</span>
+                    <span>🏛️ Culture</span>
+                    <span>⛰️ Adventure</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT CHAT -->
+
+        <div class="chat-panel">
+
+            <div class="chat-header">
+
+                <div class="chat-avatar">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+
+                <div class="chat-header-info">
+                    <h3>Travel Assistant</h3>
+                    <p>
+                        <span class="online-dot"></span>
+                        Ready to help you explore
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- MESSAGES -->
+
+            <div class="chat-messages" id="chatMessages">
+
+                <div class="message bot">
+
+                    <div class="message-avatar">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+
+                    <div class="message-content">
+                        Hi, traveler! 👋
+
+                        Mau menjelajahi Jogja hari ini?
+                        Aku bisa bantu menemukan tempat yang cocok untuk perjalananmu.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK QUESTIONS -->
+
+            <div class="chat-suggestions">
+
+                <p>EXPLORE YOUR INTEREST</p>
+
+                <div class="suggestion-list">
+
+                    <button onclick="sendSuggestion('Wisata alam')">
+                        🌿 Wisata alam
+                    </button>
+
+                    <button onclick="sendSuggestion('Wisata pantai di Jogja')">
+                        🌊 Wisata pantai
+                    </button>
+
+                    <button onclick="sendSuggestion('Wisata budaya')">
+                        🏛️ Wisata budaya
+                    </button>
+
+                    <button onclick="sendSuggestion('Rekomendasi wisata di Sleman')">
+                        📍 Cari lokasi
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- INPUT -->
+
+            <div class="chat-input-area">
+
+                <div class="chat-input-wrapper">
+
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Tanyakan destinasi wisata..."
+                        autocomplete="off"
+                    >
+
+                    <button onclick="sendMessage()" id="sendButton">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                </div>
+
+                <p class="chat-disclaimer">
+                    TravelSense · Explore Yogyakarta
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CHAT SCRIPT -->
+
+<script>
+
+const chatMessages = document.getElementById("chatMessages");
+const chatInput = document.getElementById("chatInput");
+
+function addMessage(message, sender) {
+
+    const messageElement = document.createElement("div");
+    messageElement.classList.add("message", sender);
+
+    const avatar = document.createElement("div");
+    avatar.classList.add("message-avatar");
+
+    avatar.innerHTML = sender === "bot"
+        ? '<i class="fa-solid fa-compass"></i>'
+        : '<i class="fa-solid fa-user"></i>';
+
+    const content = document.createElement("div");
+    content.classList.add("message-content");
+    content.textContent = message;
+
+    messageElement.appendChild(avatar);
+    messageElement.appendChild(content);
+
+    chatMessages.appendChild(messageElement);
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+}
+
+async function sendMessage() {
+
+    const message = chatInput.value.trim();
+
+    if (!message) return;
+
+    addMessage(message, "user");
+
+    chatInput.value = "";
+
+    try {
+
+        const response = await fetch("{{ url_for('chatbot.chat') }}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message
+            })
+        });
+
+        const data = await response.json();
+
+        addMessage(data.response, "bot");
+
+    } catch (error) {
+
+        addMessage(
+            "Maaf, terjadi kesalahan. Silakan coba kembali.",
+            "bot"
+        );
+
+    }
+
+}
+
+function sendSuggestion(message) {
+    chatInput.value = message;
+    sendMessage();
+}
+
+chatInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

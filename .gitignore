@@ -1,0 +1,9 @@
+# Konfigurasi rahasia
+.env
+
+# Database lokal
+app/database/travelsense.db
+
+# Cache Python & virtual environment
+__pycache__/
+venv/

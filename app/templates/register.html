@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daftar | TravelSense</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <!-- BACKGROUND -->
+    <div class="login-background"></div>
+    <div class="background-overlay"></div>
+
+    <!-- REGISTER CARD -->
+    <div class="login-card">
+
+        <!-- LOGO -->
+        <a href="{{ url_for('home') }}" class="login-logo">
+            <span class="logo-icon">
+                <i class="fa-solid fa-location-dot"></i>
+            </span>
+            <span>TravelSense</span>
+        </a>
+
+        <!-- HEADER -->
+        <div class="login-header">
+            <h1>Buat Akun Baru</h1>
+            <p>Daftar dan mulai jelajahi keindahan Yogyakarta.</p>
+        </div>
+
+        <!-- FLASH MESSAGE -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- FORM REGISTER -->
+        <form action="{{ url_for('auth.register') }}" method="POST">
+
+            <!-- USERNAME -->
+            <div class="form-group">
+                <label for="username">Nama Pengguna</label>
+
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-user"></i>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Masukkan nama pengguna"
+                        required
+                        minlength="3"
+                    >
+                </div>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="form-group">
+                <label for="email">Email</label>
+
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Masukkan email kamu"
+                        required
+                    >
+                </div>
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="form-group">
+                <label for="password">Kata Sandi</label>
+
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Minimal 8 karakter"
+                        required
+                        minlength="8"
+                    >
+                </div>
+            </div>
+
+            <!-- CONFIRM PASSWORD -->
+            <div class="form-group">
+                <label for="confirm_password">Konfirmasi Kata Sandi</label>
+
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="Ulangi kata sandi kamu"
+                        required
+                    >
+                </div>
+            </div>
+
+            <!-- REGISTER BUTTON -->
+            <button type="submit" class="login-submit">
+                Daftar
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <!-- LOGIN LINK -->
+        <div class="login-footer">
+            <p>
+                Sudah punya akun?
+                <a href="{{ url_for('auth.login') }}">Masuk sekarang</a>
+            </p>
+        </div>
+
+    </div>
+
+    <!-- BACKGROUND CAPTION -->
+    <div class="background-caption">
+        <i class="fa-solid fa-location-dot"></i>
+        Jelajahi keindahan Yogyakarta
+    </div>
+
+</div>
+
+</body>
+</html>

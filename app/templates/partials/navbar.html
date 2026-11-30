@@ -1,0 +1,118 @@
+{# =========================================================
+   NAVBAR BERSAMA TRAVELSENSE
+   Pakai di semua halaman:
+       {% include 'partials/navbar.html' %}
+   Untuk navbar transparan di atas hero (Home):
+       {% set nav_transparent = true %}
+       {% include 'partials/navbar.html' %}
+   Wajib juga memuat: static/css/navbar.css
+========================================================= #}
+
+{% set current = request.endpoint %}
+
+<nav class="ts-navbar {% if nav_transparent %}ts-navbar--transparent{% endif %}" id="tsNavbar">
+
+    <div class="ts-nav-container">
+
+        <!-- LOGO -->
+        <a href="{{ url_for('home') }}" class="ts-logo">
+            <span class="ts-logo-icon">
+                <i class="fa-solid fa-location-dot"></i>
+            </span>
+            <span>Travel<span class="ts-gold">Sense</span></span>
+        </a>
+
+        <!-- TOMBOL MENU (MOBILE) -->
+        <button type="button" class="ts-nav-toggle" id="tsNavToggle"
+                aria-label="Buka menu" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="ts-nav-collapse" id="tsNavCollapse">
+
+            <!-- MENU -->
+            <div class="ts-nav-menu">
+                <a href="{{ url_for('home') }}"
+                   class="{% if current == 'home' %}active{% endif %}">Home</a>
+
+                <a href="{{ url_for('explore') }}"
+                   class="{% if current == 'explore' %}active{% endif %}">Explore</a>
+
+                <a href="{{ url_for('reviews') }}"
+                   class="{% if current == 'reviews' %}active{% endif %}">Reviews</a>
+
+                <a href="{{ url_for('assistant') }}"
+                   class="{% if current == 'assistant' %}active{% endif %}">Assistant</a>
+
+                <a href="{{ url_for('dashboard.dashboard_page') }}"
+                   class="{% if current == 'dashboard.dashboard_page' %}active{% endif %}">Dashboard</a>
+
+                <a href="{{ url_for('home') }}#about">About</a>
+            </div>
+
+            <!-- AUTH -->
+            <div class="ts-nav-auth">
+
+                {% if session.get('user_id') %}
+
+                    {% if session.get('role') == 'admin' %}
+                    <a href="{{ url_for('admin.dashboard') }}" class="ts-btn ts-btn-outline">
+                        <i class="fa-solid fa-user-shield"></i>
+                        Admin Panel
+                    </a>
+                    {% endif %}
+
+                    <span class="ts-user">
+                        <i class="fa-regular fa-circle-user"></i>
+                        Hi, {{ session.get('username') }}
+                    </span>
+
+                    <a href="{{ url_for('auth.logout') }}" class="ts-btn ts-btn-gold">
+                        Logout
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </a>
+
+                {% else %}
+
+                    <a href="{{ url_for('auth.login') }}" class="ts-link">Login</a>
+
+                    <a href="{{ url_for('auth.register') }}" class="ts-btn ts-btn-gold">
+                        Register
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<script>
+    (function () {
+        var toggle = document.getElementById("tsNavToggle");
+        var collapse = document.getElementById("tsNavCollapse");
+        var navbar = document.getElementById("tsNavbar");
+
+        if (toggle && collapse) {
+            toggle.addEventListener("click", function () {
+                var open = collapse.classList.toggle("open");
+                toggle.setAttribute("aria-expanded", open ? "true" : "false");
+                toggle.innerHTML = open
+                    ? '<i class="fa-solid fa-xmark"></i>'
+                    : '<i class="fa-solid fa-bars"></i>';
+            });
+        }
+
+        // Navbar transparan berubah jadi solid saat halaman di-scroll
+        if (navbar && navbar.classList.contains("ts-navbar--transparent")) {
+            var onScroll = function () {
+                navbar.classList.toggle("ts-navbar--scrolled", window.scrollY > 40);
+            };
+            window.addEventListener("scroll", onScroll, { passive: true });
+            onScroll();
+        }
+    })();
+</script>

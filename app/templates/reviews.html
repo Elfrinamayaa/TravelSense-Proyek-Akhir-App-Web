@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tourism Reviews | TravelSense</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/reviews.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- NAVBAR BERSAMA -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+{% include 'partials/navbar.html' %}
+
+
+<!-- ================= HERO ================= -->
+<section class="reviews-hero">
+
+    <div class="hero-image"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            <i class="fa-solid fa-star"></i>
+            TRAVEL EXPERIENCES
+        </span>
+
+        <h1>Every Journey Has<br>
+            <span class="gold-text">A Story to Tell.</span>
+        </h1>
+
+        <p>
+            Discover real experiences from fellow travelers and share
+            your unforgettable moments exploring Yogyakarta.
+        </p>
+
+        <a href="#write-review" class="hero-button">
+            Share Your Experience
+            <i class="fa-solid fa-arrow-down"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATISTICS ================= -->
+<section class="review-statistics">
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fa-solid fa-comments"></i>
+        </div>
+
+        <div>
+            <span class="stat-label">Total Reviews</span>
+            <h2>{{ total_ulasan }}</h2>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fa-solid fa-thumbs-up"></i>
+        </div>
+
+        <div>
+            <span class="stat-label">Positive Reviews</span>
+            <h2>{{ positif }}</h2>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fa-solid fa-thumbs-down"></i>
+        </div>
+
+        <div>
+            <span class="stat-label">Negative Reviews</span>
+            <h2>{{ negatif }}</h2>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fa-solid fa-face-meh"></i>
+        </div>
+
+        <div>
+            <span class="stat-label">Neutral Reviews</span>
+            <h2>{{ netral }}</h2>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= K-MEANS TOPIC ANALYSIS ================= -->
+<section class="topic-analysis-section">
+
+    <div class="topic-analysis-container">
+
+        <!-- HEADER -->
+        <div class="topic-analysis-header">
+
+            <div>
+                <span class="section-label">
+                    REVIEW INSIGHTS
+                </span>
+
+                <h2>
+                    Understanding Traveler<br>
+                    <span class="gold-text">Experiences.</span>
+                </h2>
+
+                <p>
+                    Discover the topics travelers talk about most
+                    through review clustering analysis.
+                </p>
+            </div>
+
+            <div class="topic-analysis-badge">
+                <i class="fa-solid fa-layer-group"></i>
+                K-Means Clustering
+            </div>
+
+        </div>
+
+
+        {% if topic_analysis and topic_analysis.topics %}
+
+        <!-- SUMMARY -->
+        <div class="topic-summary-grid">
+
+            <!-- TOTAL ANALYZED -->
+            <div class="topic-summary-card">
+
+                <div class="topic-summary-icon">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+
+                <div>
+                    <span>Analyzed Reviews</span>
+
+                    <h3>
+                        {{ topic_analysis.total_reviews }}
+                    </h3>
+                </div>
+
+            </div>
+
+
+            <!-- TOTAL TOPICS -->
+            <div class="topic-summary-card">
+
+                <div class="topic-summary-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <div>
+                    <span>Identified Topics</span>
+
+                    <h3>
+                        {{ topic_analysis.total_clusters }}
+                    </h3>
+                </div>
+
+            </div>
+
+
+            <!-- MOST DOMINANT TOPIC -->
+            <div class="topic-summary-card dominant-topic-card">
+
+                <div class="topic-summary-icon">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+
+                <div>
+                    <span>Most Discussed Topic</span>
+
+                    <h3>
+                        {{ topic_analysis.top_topic.name }}
+                    </h3>
+
+                    <small>
+                        {{ topic_analysis.top_topic.count }}
+                        reviews ·
+                        {{ topic_analysis.top_topic.percentage }}%
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOPIC DISTRIBUTION -->
+        <div class="topic-distribution-card">
+
+            <div class="topic-distribution-heading">
+
+                <div>
+                    <h3>Topic Distribution</h3>
+
+                    <p>
+                        Distribution of traveler reviews across identified topics.
+                    </p>
+                </div>
+
+                <span class="topic-total-badge">
+                    {{ topic_analysis.total_reviews }} Reviews
+                </span>
+
+            </div>
+
+
+            <div class="topic-bars">
+
+                {% for topic in topic_analysis.topics %}
+
+                <div class="topic-bar-item">
+
+                    <div class="topic-bar-info">
+
+                        <span class="topic-bar-name">
+                            {{ topic.name }}
+                        </span>
+
+                        <span class="topic-bar-value">
+                            {{ topic.count }}
+                            <small>({{ topic.percentage }}%)</small>
+                        </span>
+
+                    </div>
+
+                    <div class="topic-bar-track">
+
+                        <div
+                            class="topic-bar-fill"
+                            style="width: {{ topic.percentage }}%;">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- TOPIC CARDS -->
+        <div class="topic-cards-heading">
+
+            <span class="section-label">
+                CLUSTER OVERVIEW
+            </span>
+
+            <h3>Explore Each Topic</h3>
+
+            <p>
+                Keywords and real review samples reveal what
+                travelers experience at their destinations.
+            </p>
+
+        </div>
+
+
+        <div class="topic-cards-grid">
+
+            {% for topic in topic_analysis.topics %}
+
+            <article class="topic-card">
+
+                <!-- CARD HEADER -->
+                <div class="topic-card-header">
+
+                    <span class="topic-number">
+                        TOPIC {{ topic.cluster_id }}
+                    </span>
+
+                    <span class="topic-percentage">
+                        {{ topic.percentage }}%
+                    </span>
+
+                </div>
+
+
+                <!-- TOPIC NAME -->
+                <h4>
+                    {{ topic.name }}
+                </h4>
+
+
+                <!-- REVIEW COUNT -->
+                <div class="topic-review-count">
+
+                    <i class="fa-solid fa-comments"></i>
+
+                    {{ topic.count }} reviews
+
+                </div>
+
+
+                <!-- KEYWORDS -->
+                <div class="topic-keywords">
+
+                    {% for keyword in topic.keywords %}
+
+                    <span class="keyword-tag">
+                        {{ keyword }}
+                    </span>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- REVIEW EXAMPLES -->
+                {% if topic.examples %}
+
+                <div class="topic-examples">
+
+                    <span class="topic-examples-label">
+                        <i class="fa-solid fa-quote-left"></i>
+                        REVIEW EXAMPLES
+                    </span>
+
+                    {% for example in topic.examples %}
+
+                    <p class="topic-example">
+                        "{{ example }}"
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+
+                {% endif %}
+
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        {% else %}
+
+        <div class="topic-empty-state">
+
+            <i class="fa-solid fa-chart-simple"></i>
+
+            <h3>Topic analysis is not available yet</h3>
+
+            <p>
+                Review data will appear here once the analysis is available.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- ================= TRAVELER STORIES (SENTIMENT REVIEWS) ================= -->
+{% set review_list = ulasan or reviews_list or review_list or daftar_ulasan or [] %}
+
+<section class="ts-section" id="traveler-stories">
+
+    <div class="ts-container">
+
+        <!-- HEADER -->
+        <div class="ts-header">
+
+            <span class="ts-label">TRAVELER STORIES</span>
+
+            <h2>Experiences from<br>
+                <span>Our Travelers</span>
+            </h2>
+
+            <p>
+                Honest stories and impressions from visitors exploring
+                the beauty of Yogyakarta.
+            </p>
+
+        </div>
+
+
+        <!-- FILTERS -->
+        <div class="ts-filters">
+
+            <div class="ts-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text"
+                       id="tsSearch"
+                       placeholder="Search destination or review..."
+                       autocomplete="off">
+            </div>
+
+            <select id="tsDestination">
+                <option value="">All Destinations</option>
+
+                {% for item in destinasi %}
+                <option value="{{ item|lower }}">{{ item }}</option>
+                {% endfor %}
+            </select>
+
+            <select id="tsSentiment">
+                <option value="">All Sentiments</option>
+                <option value="positive">Positive</option>
+                <option value="negative">Negative</option>
+                <option value="neutral">Neutral</option>
+                <option value="pending">Pending</option>
+            </select>
+
+        </div>
+
+
+        <!-- REVIEW CARDS -->
+        <div class="ts-grid" id="tsGrid">
+
+            {% for item in review_list %}
+
+            {% set r_name = item.username or item.nama or item.reviewer or 'Traveler' %}
+            {% set r_date = item.created_at or item.review_date or item.tanggal or item.date or '' %}
+            {% set r_dest = item.destination_name or item.nama_destinasi or item.destinasi or item.destination or '-' %}
+            {% set r_text = item.review_text or item.review_text_original or item.ulasan or item.review or '' %}
+            {% set r_loc = item.location or item.regency_city or item.kabupaten_kota or item.lokasi or item.kota or '-' %}
+            {% set r_source = item.source or ('User Review' if item.username else 'Dataset') %}
+            {% set r_sent = (item.sentiment or item.sentiment_label_predicted or item.sentimen or 'Pending')|string|trim %}
+            {% set r_sent_key = r_sent|lower %}
+            {% if r_sent_key in ['positif', 'pos'] %}{% set r_sent_key = 'positive' %}{% endif %}
+            {% if r_sent_key in ['negatif', 'neg'] %}{% set r_sent_key = 'negative' %}{% endif %}
+            {% if r_sent_key in ['netral', 'neu'] %}{% set r_sent_key = 'neutral' %}{% endif %}
+            {% set r_rating = (item.rating or item.review_rating or 0)|int %}
+
+            <article class="ts-card"
+                     data-destination="{{ r_dest|lower }}"
+                     data-sentiment="{{ r_sent_key }}"
+                     data-search="{{ (r_dest ~ ' ' ~ r_text)|lower }}">
+
+                <div class="ts-card-top">
+
+                    <div class="ts-user">
+                        <div class="ts-avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <div>
+                            <h4>{{ r_name }}</h4>
+                            <span>{{ r_date }}</span>
+                        </div>
+                    </div>
+
+                    <span class="ts-badge {{ r_sent_key }}">
+                        {{ r_sent_key|capitalize }}
+                    </span>
+
+                </div>
+
+                <div class="ts-stars">
+                    {% for i in range(1, 6) %}
+                        {% if i <= r_rating %}
+                            <i class="fa-solid fa-star"></i>
+                        {% else %}
+                            <i class="fa-regular fa-star"></i>
+                        {% endif %}
+                    {% endfor %}
+                    <small>{{ r_rating }}</small>
+                </div>
+
+                <h3>{{ r_dest }}</h3>
+
+                <p class="ts-text">{{ r_text }}</p>
+
+                <div class="ts-card-bottom">
+                    <span>
+                        <i class="fa-solid fa-location-dot"></i>{{ r_loc }}
+                    </span>
+
+                    <span class="ts-source">{{ r_source }}</span>
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        <p class="ts-empty" id="tsEmpty">
+            No reviews match your search.
+        </p>
+
+        <div class="ts-more-wrap">
+            <button type="button" class="ts-more" id="tsMore">
+                Load More Reviews
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WRITE REVIEW ================= -->
+<section class="write-review-section" id="write-review">
+
+    <div class="write-review-container">
+
+
+        <!-- LEFT SIDE -->
+        <div class="write-review-info">
+
+            <span class="section-label">YOUR STORY MATTERS</span>
+
+            <h2>Share Your<br>
+                <span class="gold-text">Journey.</span>
+            </h2>
+
+            <p>
+                Every experience helps another traveler discover
+                the right destination. Tell us about your journey,
+                your favorite moments, and what made it memorable.
+            </p>
+
+
+            <div class="write-review-image">
+
+                <img src="{{ url_for('static', filename='images/tugu-jogja.jpeg') }}"
+                     alt="Explore Yogyakarta">
+
+                <div class="image-caption">
+
+                    <span>Discover the beauty of</span>
+
+                    <h3>Yogyakarta</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FORM -->
+        <div class="review-form-card">
+
+            <div class="form-heading">
+
+                <span class="form-label">TRAVEL REVIEW</span>
+
+                <h3>Write Your Review</h3>
+
+                <p>Share your experience with other travelers.</p>
+
+            </div>
+
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+
+                    {% for category, message in messages %}
+
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+            {% endwith %}
+
+
+            <form action="{{ url_for('reviews.submit_review') }}"
+                  method="POST"
+                  id="reviewForm">
+
+
+                <!-- DESTINATION -->
+                <div class="form-group">
+
+                    <label for="destination_name">
+                        Destination
+                    </label>
+
+                    <select name="destination_name"
+                            id="destination_name"
+                            required>
+
+                        <option value="">Choose destination</option>
+
+                        {% for item in destinasi %}
+
+                        <option value="{{ item }}">
+                            {{ item }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- RATING -->
+                <div class="form-group">
+
+                    <label>Your Rating</label>
+
+                    <div class="rating-input"
+                         id="ratingInput">
+
+                        <i class="fa-regular fa-star"
+                           data-rating="1"></i>
+
+                        <i class="fa-regular fa-star"
+                           data-rating="2"></i>
+
+                        <i class="fa-regular fa-star"
+                           data-rating="3"></i>
+
+                        <i class="fa-regular fa-star"
+                           data-rating="4"></i>
+
+                        <i class="fa-regular fa-star"
+                           data-rating="5"></i>
+
+                    </div>
+
+                    <span class="rating-caption"
+                          id="ratingCaption">
+                        Select your rating
+                    </span>
+
+                    <input type="hidden"
+                           name="rating"
+                           id="ratingValue"
+                           required>
+
+                </div>
+
+
+                <!-- REVIEW -->
+                <div class="form-group">
+
+                    <label for="review_text">
+                        Your Experience
+                    </label>
+
+                    <textarea name="review_text"
+                              id="review_text"
+                              rows="5"
+                              maxlength="1000"
+                              placeholder="Tell us about your experience..."
+                              required></textarea>
+
+                    <div class="textarea-footer">
+
+                        <span>Share your honest experience</span>
+
+                        <span id="characterCount">
+                            0 / 1000
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+                <button type="submit"
+                        class="submit-review-button"
+                        id="submitReview">
+
+                    Submit Review
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+
+                <p class="form-note">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Your review helps other travelers make better decisions.
+
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="reviews-footer">
+
+    <a href="/" class="logo">
+
+        <span class="logo-icon">
+            <i class="fa-solid fa-compass"></i>
+        </span>
+
+        <span>Travel<span class="gold-text">Sense</span></span>
+
+    </a>
+
+    <p>
+        Discover Yogyakarta. Experience more. Travel smarter.
+    </p>
+
+    <span class="footer-copy">
+        © 2026 TravelSense. Explore the beauty of Yogyakarta.
+    </span>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/reviews.js') }}"></script>
+
+
+</body>
+</html>

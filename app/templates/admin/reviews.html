@@ -1,0 +1,261 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage Reviews{% endblock %}
+{% block page_title %}Reviews{% endblock %}
+
+{% block content %}
+
+<div class="page-wrap">
+
+    <!-- ================= PAGE INTRO ================= -->
+    <section class="page-intro">
+
+        <div>
+            <span class="section-label">REVIEW MANAGEMENT</span>
+            <h1>Traveler Reviews.</h1>
+            <p>Pantau ulasan yang dikirim user beserta hasil analisis sentimennya.</p>
+        </div>
+
+        {% if pending_reviews %}
+        <form method="POST"
+              action="{{ url_for('admin.reanalyze_pending') }}"
+              class="js-confirm-form"
+              data-confirm="Analisis ulang {{ pending_reviews }} review yang masih Pending?">
+            <button type="submit" class="primary-btn">
+                <i class="fa-solid fa-rotate"></i>
+                Analyze {{ pending_reviews }} Pending
+            </button>
+        </form>
+        {% else %}
+        <div class="header-icon">
+            <i class="fa-solid fa-comments"></i>
+        </div>
+        {% endif %}
+
+    </section>
+
+
+    <!-- ================= SUMMARY ================= -->
+    <section class="summary-grid five">
+
+        <div class="summary-card">
+            <div class="summary-icon gold"><i class="fa-solid fa-comments"></i></div>
+            <div class="summary-info">
+                <span>Total Reviews</span>
+                <h3>{{ total_reviews|default(0) }}</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon green"><i class="fa-solid fa-face-smile"></i></div>
+            <div class="summary-info">
+                <span>Positive</span>
+                <h3>{{ positive_reviews|default(0) }}</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon red"><i class="fa-solid fa-face-frown"></i></div>
+            <div class="summary-info">
+                <span>Negative</span>
+                <h3>{{ negative_reviews|default(0) }}</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon gray"><i class="fa-solid fa-face-meh"></i></div>
+            <div class="summary-info">
+                <span>Neutral</span>
+                <h3>{{ neutral_reviews|default(0) }}</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon amber"><i class="fa-solid fa-hourglass-half"></i></div>
+            <div class="summary-info">
+                <span>Pending</span>
+                <h3>{{ pending_reviews|default(0) }}</h3>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ================= TOOLBAR ================= -->
+    <section class="toolbar">
+
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text"
+                   id="reviewSearch"
+                   placeholder="Search reviewer, destination, or review..."
+                   autocomplete="off">
+        </div>
+
+        <select id="sentimentFilter" class="filter-select">
+            <option value="">All Sentiments</option>
+            <option value="positive">Positive</option>
+            <option value="negative">Negative</option>
+            <option value="neutral">Neutral</option>
+            <option value="pending">Pending</option>
+        </select>
+
+    </section>
+
+
+    <!-- ================= TABLE ================= -->
+    <section class="table-card">
+
+        <div class="table-header">
+            <h3>Review Directory</h3>
+            <span id="reviewCount">{{ reviews|length }} reviews</span>
+        </div>
+
+        <div class="table-scroll">
+
+            <table class="data-table review-table">
+
+                <thead>
+                    <tr>
+                        <th>Reviewer</th>
+                        <th>Destination</th>
+                        <th>Rating</th>
+                        <th>Sentiment</th>
+                        <th>Review</th>
+                        <th class="th-actions">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for review in reviews %}
+
+                <tr class="review-row-item"
+                    data-sentiment="{{ review.sentiment_key }}"
+                    data-username="{{ review.username or 'Traveler' }}"
+                    data-date="{{ review.created_at }}"
+                    data-destination="{{ review.destination_name or '-' }}"
+                    data-rating="{{ review.rating }}"
+                    data-text="{{ review.review_text or '' }}"
+                    data-search="{{ ((review.username or '') ~ ' ' ~ (review.destination_name or '') ~ ' ' ~ (review.review_text or ''))|lower }}">
+
+                    <td>
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar"><i class="fa-solid fa-user"></i></div>
+                            <div>
+                                <strong>{{ review.username or 'Traveler' }}</strong>
+                                <span>{{ review.created_at }}</span>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td><span class="review-destination">{{ review.destination_name or '-' }}</span></td>
+
+                    <td>
+                        <div class="review-stars">
+                            {% for i in range(1, 6) %}
+                                {% if i <= review.rating %}
+                                    <i class="fa-solid fa-star"></i>
+                                {% else %}
+                                    <i class="fa-regular fa-star empty-star"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="sentiment-badge {{ review.sentiment_key }}">
+                            {% if review.sentiment_key == 'positive' %}
+                                <i class="fa-solid fa-face-smile"></i>
+                            {% elif review.sentiment_key == 'negative' %}
+                                <i class="fa-solid fa-face-frown"></i>
+                            {% elif review.sentiment_key == 'neutral' %}
+                                <i class="fa-solid fa-face-meh"></i>
+                            {% else %}
+                                <i class="fa-solid fa-hourglass-half"></i>
+                            {% endif %}
+                            {{ review.sentiment_key|capitalize }}
+                        </span>
+                    </td>
+
+                    <td class="review-text-cell">
+                        <div class="review-text">{{ review.review_text or '-' }}</div>
+                    </td>
+
+                    <td>
+                        <div class="action-buttons">
+
+                            <button type="button" class="action-btn view js-view-review" title="View">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+
+                            <form method="POST"
+                                  action="{{ url_for('admin.delete_review', review_id=review.id) }}"
+                                  class="js-confirm-form"
+                                  data-confirm="Hapus review dari {{ review.username or 'Traveler' }} untuk {{ review.destination_name or '-' }}?">
+                                <button type="submit" class="action-btn delete" title="Delete">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </form>
+
+                        </div>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <div class="empty-table" id="reviewEmpty" {% if reviews %}hidden{% endif %}>
+                <i class="fa-regular fa-comments"></i>
+                <p>No reviews found.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block modals %}
+
+<!-- ================= REVIEW DETAIL MODAL ================= -->
+<div class="modal" id="reviewDetailModal" aria-hidden="true">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Review Details</h2>
+            <button type="button" class="modal-close js-close-modal" aria-label="Tutup">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="detail-body">
+
+            <div class="reviewer-info detail-reviewer">
+                <div class="reviewer-avatar"><i class="fa-solid fa-user"></i></div>
+                <div>
+                    <strong id="detailUsername"></strong>
+                    <span id="detailDate"></span>
+                </div>
+                <span class="sentiment-badge" id="detailSentiment"></span>
+            </div>
+
+            <h3 id="detailDestination"></h3>
+            <div class="review-stars" id="detailStars"></div>
+            <p class="detail-text" id="detailText"></p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

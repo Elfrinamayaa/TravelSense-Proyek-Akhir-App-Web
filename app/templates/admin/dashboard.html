@@ -1,0 +1,305 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Overview{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="admin-hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            <i class="fa-solid fa-location-dot"></i>
+            YOGYAKARTA TOURISM
+        </span>
+
+        <h1>Welcome back,<br>{{ session.get('username', 'Admin') }}.</h1>
+
+        <p>
+            Manage destinations, monitor visitor experiences,
+            and explore tourism insights across Yogyakarta.
+        </p>
+
+    </div>
+
+    <div class="hero-decoration">
+        <i class="fa-solid fa-compass"></i>
+    </div>
+
+</section>
+
+
+<!-- ================= STATISTICS ================= -->
+<section class="stats-section">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">OVERVIEW</span>
+            <h2>Platform Statistics</h2>
+        </div>
+
+        <span class="live-status">
+            <span class="status-dot"></span>
+            Live Overview
+        </span>
+
+    </div>
+
+
+    <div class="stats-grid">
+
+        <!-- DESTINATIONS -->
+        <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+                <span class="stat-caption">Tourism Data</span>
+            </div>
+
+            <h3 data-count="{{ total_destinations|default(0) }}">{{ total_destinations|default(0) }}</h3>
+            <p>Total Destinations</p>
+
+            <div class="stat-footer">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Across Yogyakarta</span>
+            </div>
+        </div>
+
+
+        <!-- USERS -->
+        <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <span class="stat-caption">Community</span>
+            </div>
+
+            <h3 data-count="{{ total_users|default(0) }}">{{ total_users|default(0) }}</h3>
+            <p>Registered Users</p>
+
+            <div class="stat-footer">
+                <i class="fa-solid fa-user-check"></i>
+                <span>Active traveler accounts</span>
+            </div>
+        </div>
+
+
+        <!-- TOTAL REVIEWS -->
+        <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon gold">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <span class="stat-caption">User Feedback</span>
+            </div>
+
+            <h3 data-count="{{ total_reviews|default(0) }}">{{ total_reviews|default(0) }}</h3>
+            <p>User Reviews</p>
+
+            <div class="stat-footer">
+                <i class="fa-solid fa-database"></i>
+                {% if dataset_stats and dataset_stats.dataset_reviews %}
+                    <span>+ {{ dataset_stats.dataset_reviews }} reviews in dataset</span>
+                {% else %}
+                    <span>Submitted by travelers</span>
+                {% endif %}
+            </div>
+        </div>
+
+
+        <!-- POSITIVE -->
+        <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-face-smile"></i>
+                </div>
+                <span class="stat-caption">Sentiment Analysis</span>
+            </div>
+
+            <h3 data-count="{{ positive_reviews|default(0) }}">{{ positive_reviews|default(0) }}</h3>
+            <p>Positive Reviews</p>
+
+            <div class="stat-footer">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+                <span>Positive experiences</span>
+            </div>
+        </div>
+
+
+        <!-- NEGATIVE -->
+        <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-face-frown"></i>
+                </div>
+                <span class="stat-caption">Sentiment Analysis</span>
+            </div>
+
+            <h3 data-count="{{ negative_reviews|default(0) }}">{{ negative_reviews|default(0) }}</h3>
+            <p>Negative Reviews</p>
+
+            <div class="stat-footer">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>Needs attention</span>
+            </div>
+        </div>
+
+
+        <!-- NEUTRAL -->
+        <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon gray">
+                    <i class="fa-solid fa-face-meh"></i>
+                </div>
+                <span class="stat-caption">Sentiment Analysis</span>
+            </div>
+
+            <h3 data-count="{{ neutral_reviews|default(0) }}">{{ neutral_reviews|default(0) }}</h3>
+            <p>Neutral Reviews</p>
+
+            <div class="stat-footer">
+                {% if pending_reviews %}
+                    <i class="fa-solid fa-hourglass-half"></i>
+                    <span>{{ pending_reviews }} review masih Pending</span>
+                {% else %}
+                    <i class="fa-solid fa-minus"></i>
+                    <span>Neutral experiences</span>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= INSIGHT + RECENT ================= -->
+<section class="dashboard-columns">
+
+    <!-- SENTIMENT BREAKDOWN -->
+    <div class="panel-card">
+
+        <div class="panel-heading">
+            <div>
+                <span class="section-label">SENTIMENT</span>
+                <h2>Sentiment Breakdown</h2>
+            </div>
+        </div>
+
+        {% set total = total_reviews|default(0) %}
+
+        {% if total > 0 %}
+
+            {% for label, value, cls in [
+                ('Positive', positive_reviews|default(0), 'positive'),
+                ('Negative', negative_reviews|default(0), 'negative'),
+                ('Neutral',  neutral_reviews|default(0),  'neutral'),
+                ('Pending',  pending_reviews|default(0),  'pending')
+            ] %}
+            {% set pct = (value / total * 100)|round(1) %}
+
+            <div class="breakdown-item">
+                <div class="breakdown-info">
+                    <span>{{ label }}</span>
+                    <strong>{{ value }} <small>({{ pct }}%)</small></strong>
+                </div>
+
+                <div class="breakdown-track">
+                    <div class="breakdown-fill {{ cls }}" style="width: {{ pct }}%;"></div>
+                </div>
+            </div>
+
+            {% endfor %}
+
+            {% if pending_reviews %}
+            <a href="{{ url_for('admin.reviews') }}" class="panel-link">
+                Proses review Pending
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            {% endif %}
+
+        {% else %}
+
+            <div class="empty-state">
+                <i class="fa-solid fa-chart-simple"></i>
+                <p>Belum ada review dari user.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- RECENT REVIEWS -->
+    <div class="panel-card">
+
+        <div class="panel-heading">
+            <div>
+                <span class="section-label">LATEST ACTIVITY</span>
+                <h2>Recent Reviews</h2>
+            </div>
+
+            <a href="{{ url_for('admin.reviews') }}" class="view-all">
+                View all
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        {% if recent_reviews %}
+
+            <div class="recent-list">
+
+                {% for review in recent_reviews %}
+
+                <div class="review-row">
+
+                    <div class="review-user-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div class="review-info">
+                        <strong>
+                            {{ review.username or 'Traveler' }}
+                            <em>· {{ review.destination_name or '-' }}</em>
+                        </strong>
+                        <span>{{ review.review_text or 'No review text' }}</span>
+                    </div>
+
+                    <div class="review-meta">
+                        <span class="review-rating">
+                            <i class="fa-solid fa-star"></i>
+                            {{ review.rating }}
+                        </span>
+
+                        <span class="sentiment-badge {{ review.sentiment_key }}">
+                            {{ review.sentiment_key|capitalize }}
+                        </span>
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                <i class="fa-regular fa-comments"></i>
+                <p>No reviews available yet.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

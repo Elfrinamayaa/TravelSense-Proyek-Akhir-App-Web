@@ -4,301 +4,497 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>TravelSense | Jelajahi Yogyakarta</title>
+    <title>TravelSense - Explore Yogyakarta</title>
 
-    <!-- CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- NAVBAR BERSAMA -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
 </head>
 
 <body>
 
-    <!-- ================= NAVBAR ================= -->
-    <nav class="navbar">
-        <div class="container navbar-container">
+<!-- ================= NAVBAR ================= -->
+{% set nav_transparent = true %}
+{% include 'partials/navbar.html' %}
 
-            <a href="/" class="brand">
-                <span class="brand-icon">✦</span>
-                <span>TravelSense</span>
-            </a>
 
-            <div class="nav-menu">
-                <a href="/" class="active">Home</a>
-                <a href="/explore">Explore</a>
-                <a href="#">Analytics</a>
-                <a href="#">Travel Assistant</a>
+<!-- ================= HERO ================= -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-tag">
+            <span></span>
+            DISCOVER YOUR NEXT ADVENTURE
+        </div>
+
+        <h1>
+            Explore the Beauty<br>
+            of <span>Yogyakarta</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover unforgettable destinations, hidden gems, and unique
+            experiences across Yogyakarta with TravelSense.
+        </p>
+
+        <a href="{{ url_for('explore') }}" class="hero-explore">
+            Explore Destinations
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DESTINATION ================= -->
+<section class="destination-section">
+
+    <div class="section-container">
+
+        <!-- SECTION HEADER -->
+        <div class="section-heading">
+
+            <div>
+                <span class="section-eyebrow">
+                    EXPLORE YOGYAKARTA
+                </span>
+
+                <h2>
+                    Discover Beautiful<br>
+                    <span>Destinations</span>
+                </h2>
             </div>
 
-            <a href="/explore" class="primary-btn">
-                Mulai Jelajah
+            <a href="{{ url_for('explore') }}" class="section-link">
+                View All Destinations
+                <i class="fa-solid fa-arrow-right"></i>
             </a>
 
         </div>
-    </nav>
 
 
-    <!-- ================= HERO SECTION ================= -->
-    <section class="hero">
-        <div class="container hero-container">
+        <!-- DESTINATION CARDS -->
+        <div class="destination-grid">
 
-            <!-- Hero Text -->
-            <div class="hero-content">
-
-                <span class="hero-badge">
-                    ✦ Discover Your Next Adventure
-                </span>
-
-                <h1>
-                    Temukan Keindahan
-                    <span>Yogyakarta</span>
-                </h1>
-
-                <p>
-                    Jelajahi destinasi terbaik di Yogyakarta, temukan pengalaman
-                    wisata yang sesuai dengan preferensimu, dan rencanakan perjalanan
-                    yang tak terlupakan.
-                </p>
-
-                <div class="hero-actions">
-
-                    <a href="/explore" class="primary-btn">
-                        Jelajahi Destinasi →
-                    </a>
-
-                    <a href="#features" class="secondary-btn">
-                        Pelajari TravelSense
-                    </a>
-
-                </div>
-
-                <!-- Statistics -->
-                <div class="hero-stats">
-
-                    <div class="stat-item">
-                        <h3>236+</h3>
-                        <p>Destinasi Wisata</p>
-                    </div>
-
-                    <div class="stat-item">
-                        <h3>5</h3>
-                        <p>Kabupaten &amp; Kota</p>
-                    </div>
-
-                    <div class="stat-item">
-                        <h3>AI</h3>
-                        <p>Travel Assistant</p>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- Hero Image -->
-            <div class="hero-image">
+            <!-- CARD 1 -->
+            <a href="{{ url_for('explore') }}" class="destination-card destination-large">
 
                 <img
-                    src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85"
-                    alt="Keindahan destinasi wisata Indonesia"
+                    src="{{ url_for('static', filename='images/tugu-jogja.jpeg') }}"
+                    alt="Wisata Yogyakarta"
                 >
 
-                <div class="floating-card">
+                <div class="destination-overlay"></div>
 
-                    <span class="floating-icon">🌿</span>
+                <div class="destination-arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
 
-                    <div>
-                        <strong>Explore Yogyakarta</strong>
-                        <p>Discover hidden destinations</p>
-                    </div>
+                <div class="destination-info">
+
+                    <span>
+                        <i class="fa-solid fa-location-dot"></i>
+                        YOGYAKARTA
+                    </span>
+
+                    <h3>Cultural Heritage</h3>
+
+                    <p>
+                        Experience the rich culture and heritage of Yogyakarta.
+                    </p>
 
                 </div>
 
+            </a>
+
+
+            <!-- CARD 2 -->
+            <a href="{{ url_for('explore') }}" class="destination-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85"
+                    alt="Pemandangan alam"
+                >
+
+                <div class="destination-overlay"></div>
+
+                <div class="destination-arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+                <div class="destination-info">
+
+                    <span>
+                        <i class="fa-solid fa-location-dot"></i>
+                        NATURE
+                    </span>
+
+                    <h3>Beautiful Landscapes</h3>
+
+                    <p>
+                        Explore the natural beauty and peaceful landscapes.
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- CARD 3 -->
+            <a href="{{ url_for('explore') }}" class="destination-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85"
+                    alt="Pemandangan petualangan"
+                >
+
+                <div class="destination-overlay"></div>
+
+                <div class="destination-arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+                <div class="destination-info">
+
+                    <span>
+                        <i class="fa-solid fa-location-dot"></i>
+                        ADVENTURE
+                    </span>
+
+                    <h3>Hidden Gems</h3>
+
+                    <p>
+                        Find unique places and unforgettable travel experiences.
+                    </p>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- ================= STATISTICS ================= -->
+        <div class="stats-section">
+
+            <div class="stats-item">
+                <h3>{{ dashboard_data.total_destinations if dashboard_data else 0 }}</h3>
+                <p>Tourism Destinations</p>
+            </div>
+
+            <div class="stats-item">
+                <h3>{{ dashboard_data.region_data|length if dashboard_data else 0 }}</h3>
+                <p>Regions</p>
+            </div>
+
+            <div class="stats-item">
+                <h3>{{ dashboard_data.total_reviews if dashboard_data else 0 }}</h3>
+                <p>Travel Reviews</p>
+            </div>
+
+            <div class="stats-quote">
+                <p>
+                    "Discover places, create memories, and experience
+                    Yogyakarta differently."
+                </p>
+
+                <span>— TRAVELSENSE</span>
             </div>
 
         </div>
-    </section>
 
+    </div>
 
-    <!-- ================= FEATURES SECTION ================= -->
-    <section class="features-section" id="features">
+</section>
 
-        <div class="container">
+<!-- ================= HOME DASHBOARD ================= -->
+<section class="home-dashboard-section">
 
-            <!-- Section Heading -->
-            <div class="section-heading">
+    <div class="section-container">
 
-                <span class="section-label">
-                    YOUR TRAVEL COMPANION
+        <!-- HEADER -->
+        <div class="section-heading home-dashboard-heading">
+
+            <div>
+                <span class="section-eyebrow">
+                    TOURISM DATA OVERVIEW
                 </span>
 
                 <h2>
-                    Semua yang kamu butuhkan<br>
-                    untuk perjalanan yang lebih baik
+                    Tourism <span>Insights</span>
                 </h2>
 
                 <p>
-                    TravelSense menggabungkan eksplorasi wisata dan analisis data
-                    untuk membantu wisatawan menemukan pengalaman terbaik.
+                    Discover tourism statistics and visitor sentiment
+                    across Yogyakarta.
                 </p>
+            </div>
+
+            <a href="{{ url_for('dashboard.dashboard_page') }}"
+               class="section-link">
+                View Dashboard
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <!-- STATISTICS CARDS -->
+        <div class="home-dashboard-grid">
+
+            <!-- DESTINATIONS -->
+            <div class="home-stat-card">
+
+                <div class="home-stat-icon blue">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+
+                <p>Destinations</p>
+
+                <h3>{{ dashboard_data.total_destinations }}</h3>
+
+                <span>Total tourism destinations</span>
 
             </div>
 
+            <!-- REVIEWS -->
+            <div class="home-stat-card">
 
-            <!-- Feature Cards -->
-            <div class="features-grid">
-
-
-                <!-- Feature 1 -->
-                <div class="feature-card">
-
-                    <div class="feature-icon green">
-                        🌿
-                    </div>
-
-                    <h3>Tourism Explorer</h3>
-
-                    <p>
-                        Temukan berbagai destinasi wisata di Yogyakarta.
-                        Cari tempat berdasarkan nama dan wilayah,
-                        lalu temukan destinasi yang menarik untuk dikunjungi.
-                    </p>
-
-                    <a href="/explore" class="feature-link">
-                        Jelajahi destinasi →
-                    </a>
-
+                <div class="home-stat-icon gold">
+                    <i class="fa-solid fa-comments"></i>
                 </div>
 
+                <p>Total Reviews</p>
 
-                <!-- Feature 2 -->
-                <div class="feature-card">
+                <h3>{{ dashboard_data.total_reviews }}</h3>
 
-                    <div class="feature-icon orange">
-                        🤖
-                    </div>
+                <span>Tourism visitor reviews</span>
 
-                    <h3>Travel Assistant</h3>
+            </div>
 
-                    <p>
-                        Dapatkan rekomendasi wisata melalui chatbot
-                        yang membantu menentukan destinasi berdasarkan
-                        kebutuhan dan preferensi perjalananmu.
-                    </p>
+            <!-- POSITIVE -->
+            <div class="home-stat-card">
 
-                    <a href="#" class="feature-link">
-                        Explore assistant →
-                    </a>
-
+                <div class="home-stat-icon green">
+                    <i class="fa-solid fa-face-smile"></i>
                 </div>
 
+                <p>Positive Sentiment</p>
 
-                <!-- Feature 3 -->
-                <div class="feature-card">
+                <h3>{{ dashboard_data.positive_reviews }}</h3>
 
-                    <div class="feature-icon blue">
-                        📊
-                    </div>
+                <span>Positive visitor feedback</span>
 
-                    <h3>Tourism Analytics</h3>
+            </div>
 
-                    <p>
-                        Lihat insight pariwisata berdasarkan data ulasan,
-                        analisis sentimen pengunjung, dan pengelompokan
-                        karakteristik destinasi wisata.
-                    </p>
+            <!-- NEGATIVE -->
+            <div class="home-stat-card">
 
-                    <a href="#" class="feature-link">
-                        Lihat analytics →
-                    </a>
-
+                <div class="home-stat-icon red">
+                    <i class="fa-solid fa-face-frown"></i>
                 </div>
+
+                <p>Negative Sentiment</p>
+
+                <h3>{{ dashboard_data.negative_reviews }}</h3>
+
+                <span>Negative visitor feedback</span>
 
             </div>
 
         </div>
 
-    </section>
+    </div>
 
+</section>
 
-    <!-- ================= EXPLORE BANNER ================= -->
-    <section class="explore-banner">
+<!-- ================= ABOUT ================= -->
+<section class="about-section" id="about">
 
-        <div class="container">
+    <div class="about-container">
 
-            <div class="banner-content">
+        <div class="about-content">
 
-                <span>
-                    YOUR NEXT JOURNEY STARTS HERE
-                </span>
+            <span class="section-eyebrow">
+                ABOUT TRAVELSENSE
+            </span>
 
-                <h2>
-                    Petualangan baru<br>
-                    menantimu di Yogyakarta.
-                </h2>
-
-                <p>
-                    Dari keindahan alam hingga wisata budaya,
-                    temukan tempat yang akan menjadi bagian
-                    dari cerita perjalananmu.
-                </p>
-
-                <a href="/explore" class="primary-btn">
-                    Explore Destinations →
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ================= FOOTER ================= -->
-    <footer class="footer">
-
-        <div class="container footer-container">
-
-            <!-- Footer Brand -->
-            <div class="footer-brand">
-
-                <a href="/" class="brand">
-                    <span class="brand-icon">✦</span>
-                    <span>TravelSense</span>
-                </a>
-
-                <p>
-                    Smart Tourism Recommendation &amp; Analytics System
-                    for exploring Yogyakarta.
-                </p>
-
-            </div>
-
-
-            <!-- Footer Navigation -->
-            <div class="footer-links">
-
-                <a href="/">Home</a>
-                <a href="/explore">Explore</a>
-                <a href="#">Analytics</a>
-                <a href="#">Travel Assistant</a>
-
-            </div>
-
-        </div>
-
-
-        <!-- Copyright -->
-        <div class="footer-bottom">
+            <h2>
+                Your Journey Begins<br>
+                with <span>TravelSense</span>
+            </h2>
 
             <p>
-                © 2026 TravelSense · Explore more, travel smarter.
+                TravelSense is a tourism exploration platform designed
+                to help travelers discover destinations across Yogyakarta
+                based on information, reviews, and travel insights.
+            </p>
+
+            <p>
+                Find destinations, explore traveler experiences, and
+                discover places that match your interests.
+            </p>
+
+            <a href="{{ url_for('explore') }}" class="about-button">
+                Start Exploring
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- BRAND -->
+        <div class="footer-brand">
+
+            <a href="{{ url_for('home') }}" class="logo">
+                <span class="logo-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </span>
+                TravelSense
+            </a>
+
+            <p>
+                Discover Yogyakarta, one journey at a time.
             </p>
 
         </div>
 
-    </footer>
+
+        <!-- FOOTER NAVIGATION -->
+        <div class="footer-navigation">
+
+            <a href="{{ url_for('home') }}">Home</a>
+
+            <a href="{{ url_for('explore') }}">Explore</a>
+
+            <a href="{{ url_for('reviews') }}">Reviews</a>
+
+            <a href="{{ url_for('dashboard.dashboard_page') }}">Dashboard</a>
+
+            <a href="#about">About</a>
+
+            {% if session.get('user_id') %}
+
+                <a href="{{ url_for('auth.logout') }}">Logout</a>
+
+            {% else %}
+
+                <a href="{{ url_for('auth.login') }}">Login</a>
+
+                <a href="{{ url_for('auth.register') }}">Register</a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- COPYRIGHT -->
+    <div class="footer-bottom">
+
+        <p>
+            &copy; 2026 TravelSense. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+<!-- ================= HOME CHATBOT ================= -->
+{% if session.get('user_id') %}
+
+<div class="home-chat-widget">
+
+    <!-- CHAT BUTTON -->
+    <button class="home-chat-toggle" id="homeChatToggle" type="button">
+        <i class="fa-solid fa-comments"></i>
+    </button>
+
+    <!-- CHAT WINDOW -->
+    <div class="home-chat-window" id="homeChatWindow">
+
+        <!-- HEADER -->
+        <div class="home-chat-header">
+
+            <div class="home-chat-header-info">
+                <div class="home-chat-avatar">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+
+                <div>
+                    <h4>Travel Assistant</h4>
+                    <p><span class="chat-status-dot"></span> Ready to help you explore</p>
+                </div>
+            </div>
+
+            <div class="home-chat-header-actions">
+                <button type="button" id="homeChatExpand" title="Perbesar chat">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+
+                <button type="button" id="homeChatClose" title="Tutup chat">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- CHAT BODY -->
+        <div class="home-chat-body" id="homeChatBody">
+            <!-- Pesan chatbot -->
+        </div>
+
+        <!-- SUGGESTIONS -->
+        <div class="home-chat-suggestions">
+            <button type="button" onclick="sendHomeSuggestion('Rekomendasi wisata')">
+                ✨ Rekomendasi wisata
+            </button>
+
+            <button type="button" onclick="sendHomeSuggestion('Wisata alam di Jogja')">
+                🌿 Wisata alam
+            </button>
+
+            <button type="button" onclick="sendHomeSuggestion('Wisata pantai di Jogja')">
+                🌊 Wisata pantai
+            </button>
+        </div>
+
+        <!-- INPUT -->
+        <div class="home-chat-input-area">
+            <input
+                type="text"
+                id="homeChatInput"
+                placeholder="Tanyakan destinasi wisata..."
+                autocomplete="off"
+            >
+
+            <button type="button" id="homeChatSend" title="Kirim pesan">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+
 
 </body>
 </html>

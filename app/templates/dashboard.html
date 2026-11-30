@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tourism Dashboard | TravelSense</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- ===== STYLE TAMBAHAN: Top Destinations, Topic & Rating ===== -->
+    <style>
+        .chart-grid.second-row {
+            margin-top: 24px;
+        }
+
+        .topic-chart-wrapper,
+        .rating-chart-wrapper,
+        .top-chart-wrapper {
+            position: relative;
+            height: 300px;
+        }
+
+        .top-list {
+            list-style: none;
+            margin: 18px 0 0;
+            padding: 0;
+        }
+
+        .top-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .top-item:last-child {
+            border-bottom: none;
+        }
+
+        .top-rank {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 9px;
+            background: rgba(217, 181, 109, 0.15);
+            color: #D9B56D;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .top-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .top-info strong {
+            display: block;
+            color: #FFFFFF;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .top-info span {
+            display: block;
+            margin-top: 3px;
+            color: #A9B0BF;
+            font-size: 12px;
+        }
+
+        .top-rating {
+            color: #E8BC65;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .top-info span.top-positive {
+            display: inline;
+            margin-top: 0;
+            color: #58C79B;
+        }
+
+        .chart-empty {
+            color: #A9B0BF;
+            font-size: 13px;
+            text-align: center;
+            padding: 60px 10px;
+        }
+
+        .data-note {
+            margin-top: 10px;
+            color: #A9B0BF;
+            font-size: 12px;
+        }
+    </style>
+    <!-- NAVBAR BERSAMA -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="dashboard-background"></div>
+    <div class="background-overlay"></div>
+
+    <!-- NAVBAR -->
+    {% include 'partials/navbar.html' %}
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-container">
+
+        <!-- HEADER -->
+        <section class="dashboard-header">
+
+            <div class="header-label">
+                <span></span>
+                TOURISM DATA OVERVIEW
+            </div>
+
+            <h1>
+                Tourism Analytics
+                <span>Dashboard</span>
+            </h1>
+
+            <p>
+                Explore tourism insights, destination statistics, and visitor
+                sentiment across Yogyakarta.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <!-- DESTINATIONS -->
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+
+                    <span class="stat-label">Destinations</span>
+                </div>
+
+                <h2>{{ data.total_destinations }}</h2>
+
+                <p class="stat-description">
+                    Total tourism destinations
+                </p>
+
+            </div>
+
+
+            <!-- REVIEWS -->
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon gold">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+
+                    <span class="stat-label">Total Reviews</span>
+                </div>
+
+                <h2>{{ data.total_reviews }}</h2>
+
+                <p class="stat-description">
+                    {{ data.dataset_reviews }} dataset · {{ data.user_reviews }} user
+                </p>
+
+            </div>
+
+
+            <!-- POSITIVE -->
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-face-smile"></i>
+                    </div>
+
+                    <span class="stat-label">Positive Sentiment</span>
+                </div>
+
+                <h2>{{ data.positive_reviews }}</h2>
+
+                <p class="stat-description">
+                    Positive visitor feedback
+                </p>
+
+            </div>
+
+
+            <!-- NEGATIVE -->
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon red">
+                        <i class="fa-solid fa-face-frown"></i>
+                    </div>
+
+                    <span class="stat-label">Negative Sentiment</span>
+                </div>
+
+                <h2>{{ data.negative_reviews }}</h2>
+
+                <p class="stat-description">
+                    Negative visitor feedback
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHART ROW 1: SENTIMENT + REGION -->
+        <section class="chart-grid">
+
+            <!-- SENTIMENT CHART -->
+            <div class="chart-card sentiment-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h3>Visitor Sentiment</h3>
+                        <p>Hasil analisis sentimen (Logistic Regression)</p>
+                    </div>
+
+                    <div class="chart-header-icon">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                </div>
+
+                <div class="sentiment-chart-wrapper">
+                    <canvas id="sentimentChart"></canvas>
+                </div>
+
+                <div class="sentiment-summary">
+
+                    <div class="summary-item">
+                        <span class="dot green-dot"></span>
+                        Positive
+                        <strong>{{ data.positive_reviews }}</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span class="dot red-dot"></span>
+                        Negative
+                        <strong>{{ data.negative_reviews }}</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span class="dot yellow-dot"></span>
+                        Neutral
+                        <strong>{{ data.neutral_reviews }}</strong>
+                    </div>
+
+                </div>
+
+                {% if data.pending_reviews %}
+                <p class="data-note">
+                    {{ data.pending_reviews }} ulasan belum dianalisis (Pending).
+                </p>
+                {% endif %}
+
+            </div>
+
+
+            <!-- REGION CHART -->
+            <div class="chart-card region-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h3>Destination Distribution</h3>
+                        <p>Destinations by city / regency</p>
+                    </div>
+
+                    <div class="chart-header-icon">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </div>
+                </div>
+
+                <div class="region-chart-wrapper">
+                    <canvas id="regionChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHART ROW 2: POPULARITY + TOP LIST -->
+        <section class="chart-grid second-row">
+
+            <!-- TOP DESTINATIONS LIST -->
+            <div class="chart-card sentiment-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h3>Top Destinations</h3>
+                        <p>Paling banyak diulas pengunjung</p>
+                    </div>
+
+                    <div class="chart-header-icon">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                </div>
+
+                {% if data.top_destinations %}
+
+                <ul class="top-list">
+                    {% for item in data.top_destinations[:5] %}
+                    <li class="top-item">
+                        <span class="top-rank">{{ loop.index }}</span>
+
+                        <div class="top-info">
+                            <strong>{{ item.name }}</strong>
+                            <span>
+                                {{ item.reviews }} ulasan ·
+                                <span class="top-positive">{{ item.positive_pct }}% positif</span>
+                            </span>
+                        </div>
+
+                        <span class="top-rating">
+                            <i class="fa-solid fa-star"></i>
+                            {{ item.avg_rating }}
+                        </span>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                {% else %}
+                <p class="chart-empty">Belum ada data ulasan.</p>
+                {% endif %}
+
+            </div>
+
+
+            <!-- POPULARITY CHART -->
+            <div class="chart-card region-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h3>Destination Popularity</h3>
+                        <p>Top 10 destinasi berdasarkan jumlah ulasan</p>
+                    </div>
+
+                    <div class="chart-header-icon">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                </div>
+
+                <div class="top-chart-wrapper">
+                    <canvas id="popularityChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHART ROW 3: CLUSTERING + RATING -->
+        <section class="chart-grid second-row">
+
+            <!-- RATING CHART -->
+            <div class="chart-card sentiment-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h3>Rating Distribution</h3>
+                        <p>Sebaran rating bintang 1–5</p>
+                    </div>
+
+                    <div class="chart-header-icon">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="rating-chart-wrapper">
+                    <canvas id="ratingChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <!-- TOPIC CHART -->
+            <div class="chart-card region-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h3>Review Topics</h3>
+                        <p>Hasil K-Means clustering ({{ data.topics.total_clusters }} topik)</p>
+                    </div>
+
+                    <div class="chart-header-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                </div>
+
+                {% if data.topics.labels %}
+                <div class="topic-chart-wrapper">
+                    <canvas id="topicChart"></canvas>
+                </div>
+                {% else %}
+                <p class="chart-empty">Data clustering belum tersedia.</p>
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- INSIGHT SECTION -->
+        <section class="insight-section">
+
+            <div class="insight-icon">
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+
+            <div class="insight-content">
+                <h3>Tourism Insights</h3>
+
+                <p>
+                    {% if data.top_destinations %}
+                    <strong>{{ data.top_destinations[0].name }}</strong> menjadi destinasi
+                    yang paling banyak diulas ({{ data.top_destinations[0].reviews }} ulasan).
+                    {% endif %}
+                    {% if data.total_reviews %}
+                    Sebanyak {{ ((data.positive_reviews / data.total_reviews) * 100)|round(1) }}%
+                    ulasan bersentimen positif, sedangkan
+                    {{ ((data.negative_reviews / data.total_reviews) * 100)|round(1) }}%
+                    bersentimen negatif.
+                    {% endif %}
+                    {% if data.topics.labels %}
+                    Topik yang paling sering dibicarakan adalah
+                    <strong>{{ data.topics.labels[0] }}</strong>.
+                    {% endif %}
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            <p>© 2026 TravelSense · Tourism Analytics Platform</p>
+        </footer>
+
+    </main>
+
+
+    <!-- DATA UNTUK CHART (dibaca oleh dashboard.js) -->
+    <script id="dashboardData" type="application/json">{{ chart_data | tojson }}</script>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

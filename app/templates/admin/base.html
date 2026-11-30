@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Admin{% endblock %} | TravelSense Admin</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+
+        <a href="{{ url_for('admin.dashboard') }}" class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div class="brand-text">
+                <h2>TravelSense</h2>
+                <span>ADMIN PANEL</span>
+            </div>
+        </a>
+
+        <div class="sidebar-label">MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('admin.dashboard') }}"
+               class="nav-item {% if active_page == 'dashboard' %}active{% endif %}">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Overview</span>
+            </a>
+
+            <a href="{{ url_for('admin.destinations') }}"
+               class="nav-item {% if active_page == 'destinations' %}active{% endif %}">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span>Destinations</span>
+            </a>
+
+            <a href="{{ url_for('admin.reviews') }}"
+               class="nav-item {% if active_page == 'reviews' %}active{% endif %}">
+                <i class="fa-regular fa-comments"></i>
+                <span>Reviews</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-label sidebar-label-gap">WEBSITE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('home') }}" class="nav-item" target="_blank">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <span>View Website</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-profile">
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div class="profile-info">
+                    <strong>{{ session.get('username', 'Administrator') }}</strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
+
+            <a href="{{ url_for('admin.logout') }}" class="logout-btn" id="logoutBtn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <span class="breadcrumb">TravelSense / Admin</span>
+                <h3>{% block page_title %}Overview{% endblock %}</h3>
+            </div>
+
+            <div class="admin-greeting"
+                 data-name="{{ session.get('username', 'Admin') }}">
+                <i class="fa-regular fa-circle-user"></i>
+                <span>Hi, {{ session.get('username', 'Admin') }}</span>
+            </div>
+
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages %}
+                <div class="flash-message {{ category }}">
+                    <i class="fa-solid {% if category == 'success' %}fa-circle-check{% else %}fa-circle-exclamation{% endif %}"></i>
+                    <span>{{ message }}</span>
+                    <button type="button" class="flash-close" aria-label="Tutup">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endwith %}
+
+
+        {% block content %}{% endblock %}
+
+
+        <!-- FOOTER -->
+        <footer class="admin-footer">
+            <span>&copy; <span class="current-year">2026</span> TravelSense Admin Panel</span>
+            <span>Discover the beauty of Yogyakarta.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+{% block modals %}{% endblock %}
+
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+
+</body>
+</html>

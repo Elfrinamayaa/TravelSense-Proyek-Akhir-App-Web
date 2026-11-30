@@ -1,109 +1,227 @@
+/* =========================================================
+   TRAVELSENSE - EXPLORE FUNCTIONALITY
+========================================================= */
+
 document.addEventListener("DOMContentLoaded", function () {
 
-    console.log("TravelSense Explore JS loaded!");
+    // =========================
+    // ELEMENTS
+    // =========================
 
     const searchInput = document.getElementById("searchDestination");
     const clearSearch = document.getElementById("clearSearch");
+
     const filterButtons = document.querySelectorAll(".filter-btn");
-    const cards = document.querySelectorAll(".destination-card");
+    const categoryButtons = document.querySelectorAll(".category-btn");
+    const destinationCards = document.querySelectorAll(".destination-card");
+
     const resultCount = document.getElementById("resultCount");
+
     const emptyState = document.getElementById("emptyState");
-    const resetButton = document.getElementById("resetFilter");
+    const resetFilter = document.getElementById("resetFilter");
+
+
+    // =========================
+    // STATE
+    // =========================
 
     let activeRegion = "all";
+    let activeCategory = "all";
+    let searchKeyword = "";
 
 
-    // NORMALISASI TEKS
+    // =========================
+    // NORMALIZE TEXT
+    // =========================
+
     function normalizeText(text) {
-        return (text || "")
-            .toString()
+        return text
             .toLowerCase()
             .trim()
-            .replace(/\s+/g, " ");
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
     }
 
 
-    // FILTER UTAMA
+    // =========================
+    // FILTER DESTINATIONS
+    // =========================
+
     function filterDestinations() {
 
-        const keyword = normalizeText(searchInput.value);
         let visibleCount = 0;
 
-        cards.forEach(function (card) {
+        const normalizedSearch = normalizeText(searchKeyword);
+        const normalizedRegion = normalizeText(activeRegion);
 
-            const name = normalizeText(card.dataset.name);
-            const region = normalizeText(card.dataset.region);
+        destinationCards.forEach(function (card) {
 
-            const matchName = name.includes(keyword);
+            const destinationName = normalizeText(
+                card.dataset.name || ""
+            );
 
-            const matchRegion =
-                activeRegion === "all" ||
-                region === normalizeText(activeRegion);
+            const destinationRegion = normalizeText(
+                card.dataset.region || ""
+            );
 
-            const visible = matchName && matchRegion;
+            const destinationCategory = card.dataset.category || "";
 
-            card.style.display = visible ? "" : "none";
 
-            if (visible) {
+            // SEARCH MATCH
+            const matchesSearch =
+                destinationName.includes(normalizedSearch) ||
+                destinationRegion.includes(normalizedSearch);
+
+
+            // REGION MATCH
+            const matchesRegion =
+                normalizedRegion === "all" ||
+                destinationRegion === normalizedRegion;
+
+
+            // CATEGORY MATCH
+            const matchesCategory =
+                activeCategory === "all" ||
+                destinationCategory === activeCategory;
+
+
+            // DISPLAY
+            if (matchesSearch && matchesRegion && matchesCategory) {
+
+                card.style.display = "";
+
                 visibleCount++;
+
+            } else {
+
+                card.style.display = "none";
+
             }
 
         });
 
 
-        // UPDATE JUMLAH
+        // UPDATE COUNTER
         if (resultCount) {
-            resultCount.textContent =
-                visibleCount + " destinasi ditemukan";
+            resultCount.textContent = visibleCount;
         }
 
 
         // EMPTY STATE
         if (emptyState) {
-            emptyState.style.display =
-                visibleCount === 0 ? "block" : "none";
-        }
 
+            if (visibleCount === 0) {
+                emptyState.classList.add("show");
+            } else {
+                emptyState.classList.remove("show");
+            }
 
-        // CLEAR BUTTON
-        if (clearSearch) {
-            clearSearch.style.display =
-                searchInput.value.length > 0 ? "inline-block" : "none";
         }
 
     }
 
 
-    // EVENT SEARCH
+    // =========================
+    // SEARCH INPUT
+    // =========================
+
     if (searchInput) {
+
         searchInput.addEventListener("input", function () {
+
+            searchKeyword = this.value;
+
             filterDestinations();
+
+
+            // SHOW / HIDE CLEAR BUTTON
+            if (clearSearch) {
+
+                if (this.value.length > 0) {
+                    clearSearch.classList.add("show");
+                } else {
+                    clearSearch.classList.remove("show");
+                }
+
+            }
+
         });
+
     }
 
 
+    // =========================
     // CLEAR SEARCH
+    // =========================
+
     if (clearSearch) {
+
         clearSearch.addEventListener("click", function () {
-            searchInput.value = "";
+
+            if (searchInput) {
+                searchInput.value = "";
+            }
+
+            searchKeyword = "";
+
+            clearSearch.classList.remove("show");
+
             filterDestinations();
-            searchInput.focus();
+
+            if (searchInput) {
+                searchInput.focus();
+            }
+
         });
+
     }
 
 
-    // FILTER WILAYAH
+    // =========================
+    // REGION FILTER
+    // =========================
+
     filterButtons.forEach(function (button) {
 
         button.addEventListener("click", function () {
 
+            // REMOVE ACTIVE FROM ALL BUTTONS
             filterButtons.forEach(function (btn) {
                 btn.classList.remove("active");
             });
 
-            button.classList.add("active");
 
-            activeRegion = normalizeText(button.dataset.region);
+            // ACTIVE BUTTON
+            this.classList.add("active");
+
+
+            // SELECT REGION
+            activeRegion = this.dataset.region || "all";
+
+
+            // FILTER
+            filterDestinations();
+
+        });
+
+    });
+
+
+    // =========================
+    // CATEGORY FILTER
+    // =========================
+
+    categoryButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            categoryButtons.forEach(function (btn) {
+                btn.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+            activeCategory = this.dataset.category || "all";
 
             filterDestinations();
 
@@ -112,37 +230,112 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // RESET
-    if (resetButton) {
+    // =========================
+    // RESET FILTER
+    // =========================
 
-        resetButton.addEventListener("click", function () {
+    if (resetFilter) {
 
-            searchInput.value = "";
+        resetFilter.addEventListener("click", function () {
+
+            // RESET SEARCH
+            searchKeyword = "";
+
+            if (searchInput) {
+                searchInput.value = "";
+            }
+
+            if (clearSearch) {
+                clearSearch.classList.remove("show");
+            }
+
+
+            // RESET REGION & CATEGORY
             activeRegion = "all";
+            activeCategory = "all";
 
+            categoryButtons.forEach(function (button) {
+                button.classList.toggle("active", button.dataset.category === "all");
+            });
+
+
+            // RESET BUTTON
             filterButtons.forEach(function (button) {
 
                 button.classList.remove("active");
 
-                if (normalizeText(button.dataset.region) === "all") {
+                if (button.dataset.region === "all") {
                     button.classList.add("active");
                 }
 
             });
 
+
+            // UPDATE DESTINATIONS
             filterDestinations();
 
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
+
+            // SCROLL TO SEARCH
+            const searchWrapper = document.querySelector(".search-wrapper");
+
+            if (searchWrapper) {
+
+                searchWrapper.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }
 
         });
 
     }
 
 
-    // FILTER AWAL
+    // =========================
+    // INITIALIZE
+    // =========================
+
     filterDestinations();
+
+
+    // =========================
+    // CARD ANIMATION
+    // =========================
+
+    const cards = document.querySelectorAll(".destination-card");
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.08
+        });
+
+
+        cards.forEach(function (card) {
+            observer.observe(card);
+        });
+
+    } else {
+
+        cards.forEach(function (card) {
+            card.classList.add("visible");
+        });
+
+    }
 
 });
