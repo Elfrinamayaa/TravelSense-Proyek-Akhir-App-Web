@@ -12,7 +12,6 @@ TravelSense adalah aplikasi web berbasis **Flask** untuk menjelajahi destinasi w
 
 - [Fitur](#-fitur)
 - [Teknologi](#-teknologi)
-- [Struktur Folder](#-struktur-folder)
 - [Instalasi](#-instalasi)
 - [Konfigurasi .env](#-konfigurasi-env)
 - [Membuat Akun Admin](#-membuat-akun-admin)
